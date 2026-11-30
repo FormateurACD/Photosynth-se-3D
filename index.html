@@ -50,16 +50,18 @@ main{padding-bottom:48px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 
   </section>
   <section class="panel" id="p-chloro" role="tabpanel">
    <div class="heading"><div><div class="kicker">Échelle subcellulaire · organite</div><h2>Ultrastructure du chloroplaste</h2><p>Enveloppe à deux membranes, stroma, grana et lamelles stromatiques. Les thylakoïdes sont représentés comme des sacs aplatis empilés ; leur membrane porte les complexes de conversion de l'énergie lumineuse.</p></div><span class="scale">VUE 03 / 03</span></div>
-   <div class="stage" id="stage-chloro"><div class="hud"><div class="hudtop"><div class="readout">ORGANITE <b>CHLOROPLASTE</b><br>COMPARTIMENT <b>DOUBLE ENVELOPPE</b><br>MEMBRANES <b>THYLAKOÏDES</b></div><div class="viewname">Ultrastructure · coupe partielle</div></div></div><div class="callouts"><span><b>MEMBRANE EXTERNE</b>Enveloppe du plastide</span><span><b>MEMBRANE INTERNE</b>Délimite le stroma</span><span><b>STROMA</b>Matrice aqueuse enzymatique</span><span class="gold"><b>GRANUM</b>Empilement de thylakoïdes</span><span class="blue"><b>THYLAKOÏDE</b>Lumen entouré d'une membrane</span><span class="purple"><b>LAMELLE STROMATIQUE</b>Relie les régions granaires</span></div></div>
    <div class="mechanism" id="mechanism">
- <div class="mechanism-head"><div><div class="kicker">Expérience interactive · réactions photosynthétiques</div><h3>Explorer les mécanismes pas à pas</h3><p>Choisis une étape : les éléments concernés s'illuminent et les particules illustrent les transferts principaux.</p></div><div class="mechanism-status" id="mechanism-status">ÉTAPE 1 / 4</div></div>
- <div class="mechanism-buttons" role="group" aria-label="Étapes de la photosynthèse dans le chloroplaste">
-  <button class="mechanism-step active" data-step="0"><b>01</b><span>Absorption<br>de lumière</span></button><button class="mechanism-step" data-step="1"><b>02</b><span>Oxydation<br>de l'eau</span></button><button class="mechanism-step" data-step="2"><b>03</b><span>ATP et<br>NADPH</span></button><button class="mechanism-step" data-step="3"><b>04</b><span>Cycle de<br>Calvin</span></button>
+ <div class="mechanism-head"><div><div class="kicker">Animation directement dans le modèle 3D</div><h3>Suivre les molécules dans le chloroplaste</h3><p>Sélectionne une étape. Les molécules nommées se déplacent sur leur trajet réel : membrane des thylakoïdes, lumen ou stroma.</p></div><div class="mechanism-status" id="mechanism-status">ÉTAPE 1 / 4</div></div>
+ <div class="mechanism-buttons" role="group" aria-label="Étapes des réactions photosynthétiques">
+  <button class="mechanism-step active" data-step="0"><b>01</b><span>Entrée de l'eau<br>et libération d'O₂</span></button>
+  <button class="mechanism-step" data-step="1"><b>02</b><span>Transport des électrons<br>et H⁺</span></button>
+  <button class="mechanism-step" data-step="2"><b>03</b><span>Fabrication d'ATP<br>et de NADPH</span></button>
+  <button class="mechanism-step" data-step="3"><b>04</b><span>Fabrication des sucres<br>(cycle de Calvin)</span></button>
  </div>
- <div class="pathway" id="mechanism-pathway" aria-label="Schéma animé des transferts moléculaires"></div>
- <div class="mechanism-explain" aria-live="polite"><div class="mechanism-symbol" id="mechanism-symbol">☀</div><div><strong id="mechanism-title">1. La lumière est absorbée</strong><p id="mechanism-text">Les pigments des photosystèmes absorbent des photons. Cette énergie excite des électrons.</p></div></div>
+ <div class="mechanism-explain" aria-live="polite"><div class="mechanism-symbol" id="mechanism-symbol">H₂O</div><div><strong id="mechanism-title">1. L'eau arrive au photosystème II</strong><p id="mechanism-text">Une molécule d'eau est oxydée au niveau du photosystème II. Elle fournit des électrons, libère des protons dans le lumen et permet la formation de dioxygène.</p></div></div>
  <div class="mechanism-nav"><button class="tool" id="mechanism-prev" disabled>← Précédent</button><button class="tool" id="mechanism-next">Étape suivante →</button></div>
 </div>
+   <div class="stage" id="stage-chloro"><div class="hud"><div class="hudtop"><div class="readout">ORGANITE <b>CHLOROPLASTE</b><br>COMPARTIMENT <b>DOUBLE ENVELOPPE</b><br>MEMBRANES <b>THYLAKOÏDES</b></div><div class="viewname">Ultrastructure · coupe partielle</div></div></div><div class="callouts"><span><b>MEMBRANE EXTERNE</b>Enveloppe du plastide</span><span><b>MEMBRANE INTERNE</b>Délimite le stroma</span><span><b>STROMA</b>Matrice aqueuse enzymatique</span><span class="gold"><b>GRANUM</b>Empilement de thylakoïdes</span><span class="blue"><b>THYLAKOÏDE</b>Lumen entouré d'une membrane</span><span class="purple"><b>LAMELLE STROMATIQUE</b>Relie les régions granaires</span></div></div>
    <div class="info"><div><h3>Deux compartiments fonctionnels</h3><p>Les réactions photochimiques se déroulent dans la membrane des thylakoïdes : les photosystèmes, la chaîne de transport d'électrons et l'ATP-synthase y participent. Le lumen accumule des protons. Dans le stroma, le cycle de Calvin utilise l'ATP et le NADPH pour incorporer le CO₂ dans des molécules organiques.</p></div><div class="fact"><small>Organisation fonctionnelle</small><strong>Membrane thylakoïdienne : conversion énergétique<br>Stroma : fixation du carbone</strong><span>Le dioxygène libéré provient de l'oxydation de l'eau au niveau du photosystème II.</span></div></div>
   <div class="process"><h3>Relier les réactions à leur compartiment</h3><p>Cette vue distingue les membranes où l'énergie lumineuse est convertie et la matrice où le carbone est assimilé.</p><div class="steps"><div class="step light"><small>MEMBRANE DES THYLAKOÏDES</small><strong>Réactions photochimiques</strong><span>Photosystèmes II et I, chaîne de transport d'électrons et ATP-synthase. L'eau est oxydée et du dioxygène est libéré.</span></div><div class="step water"><small>LUMEN THYLAKOÏDIEN</small><strong>Gradient de protons</strong><span>Les protons s'accumulent dans le lumen. Leur retour vers le stroma à travers l'ATP-synthase permet la synthèse d'ATP.</span></div><div class="step sugar"><small>STROMA</small><strong>Assimilation du carbone</strong><span>Le cycle de Calvin utilise le CO₂, l'ATP et le NADPH pour former des trioses phosphates, ensuite utilisés pour fabriquer des glucides.</span></div></div><div class="equation"><b>Bilan simplifié</b> : énergie lumineuse → ATP + NADPH → réduction du carbone du CO₂ en matière organique.</div></div>
   </section>
@@ -164,75 +166,110 @@ function makeAnatomy(w){
 }
 function makeChloroplast(w){
  const organ=new THREE.Group();w.scene.add(organ);
- // Ellipsoidal chloroplast envelope with two distinguishable membranes.
- const outer=ball(organ,[0,0,0],[3.25,1.62,1.05],phys(0x6fa56b,.36,{transparent:true,opacity:.20,side:THREE.DoubleSide}),64);
- const inner=ball(organ,[0,0,0],[3.12,1.49,.94],phys(0x8dbb75,.55,{transparent:true,opacity:.11,side:THREE.DoubleSide}),64);
- // Fine outlines make the envelope layers legible.
+ // Enveloppe double et stroma : les éléments restent semi-transparents pour voir les membranes internes.
+ ball(organ,[0,0,0],[3.25,1.62,1.05],phys(0x6fa56b,.36,{transparent:true,opacity:.18,side:THREE.DoubleSide}),64);
+ ball(organ,[0,0,0],[3.12,1.49,.94],phys(0x8dbb75,.55,{transparent:true,opacity:.10,side:THREE.DoubleSide}),64);
  const rimMat=std(0xb6d18b,.48);
  for(const z of [-.42,.42]){const ring=mesh(organ,new THREE.TorusGeometry(1.48,.025,10,120),rimMat,[0,0,z]);ring.scale.set(2.12,1,1)}
- // Stroma matrix and plastoglobuli.
- for(let i=0;i<38;i++){const x=(Math.random()-.5)*5.3,y=(Math.random()-.5)*2.1,z=(Math.random()-.5)*.7;if((x/3.15)**2+(y/1.5)**2<.82)ball(organ,[x,y,z],[.035,.035,.035],phys(0xb7bd68,.38),12)}
- // Grana stacks: flattened thylakoid sacs with visible rims and narrow lumens.
+ for(let i=0;i<30;i++){const x=(Math.random()-.5)*5.3,y=(Math.random()-.5)*2.1,z=(Math.random()-.5)*.7;if((x/3.15)**2+(y/1.5)**2<.82)ball(organ,[x,y,z],[.03,.03,.03],phys(0xb7bd68,.38),12)}
+ // Grana : empilements de thylakoïdes aplatis.
  const membrane=phys(0x347f5b,.42),edge=phys(0x9ac77b,.38),lumen=std(0x1d4938,.7);
- const stacks=[];
  for(let gx=-1;gx<=1;gx++)for(let gy=-1;gy<=1;gy++){
-  const stack=new THREE.Group();stack.position.set(gx*1.52,gy*.62,.02);organ.add(stack);stacks.push(stack);
-  for(let k=0;k<7;k++){const z=(k-3)*.13;
-   const disk=mesh(stack,new THREE.CylinderGeometry(.48,.48,.105,48),membrane,[0,0,z]);disk.rotation.x=Math.PI/2;
-   const lip=mesh(stack,new THREE.TorusGeometry(.45,.027,8,48),edge,[0,0,z+.055]);
-   const center=mesh(stack,new THREE.CircleGeometry(.405,48),lumen,[0,0,z+.056]);center.rotation.x=0;
-  }
+  const stack=new THREE.Group();stack.position.set(gx*1.52,gy*.62,.02);organ.add(stack);
+  for(let k=0;k<7;k++){const z=(k-3)*.13;const disk=mesh(stack,new THREE.CylinderGeometry(.48,.48,.105,48),membrane,[0,0,z]);disk.rotation.x=Math.PI/2;mesh(stack,new THREE.TorusGeometry(.45,.027,8,48),edge,[0,0,z+.055]);mesh(stack,new THREE.CircleGeometry(.405,48),lumen,[0,0,z+.056]);}
  }
- // Stroma lamellae, continuous membrane bridges between grana.
  const lamellaMat=phys(0x7dbb83,.4);
  tube(organ,[[-2.8,-.25,.04],[-2.1,-.05,.04],[-1.3,.02,.04],[-.65,.12,.04],[0,.05,.04],[.7,.12,.04],[1.4,.02,.04],[2.5,-.2,.04]],.065,lamellaMat,100);
  tube(organ,[[-2.4,.65,-.08],[-1.5,.72,-.08],[-.65,.66,-.08],[.2,.7,-.08],[1.1,.64,-.08],[2.3,.58,-.08]],.05,lamellaMat,90);
- // A small number of luminous protein-complex markers on the thylakoid membranes.
- const protein=phys(0xd5c37c,.3,{emissive:0x73521c,emissiveIntensity:.3});
- for(const stack of stacks)for(let i=0;i<3;i++){const a=i/3*Math.PI*2;ball(stack,[Math.cos(a)*.47,Math.sin(a)*.47,.5],[.09,.065,.045],protein,16)}
-
- // Visualisation guidée : les groupes sont activés un par un par le contrôleur d'étapes.
- const mechanismGroups=[];const makeGroup=()=>{const g=new THREE.Group();organ.add(g);g.visible=false;mechanismGroups.push(g);return g};
- const photonGroup=makeGroup(),waterGroup=makeGroup(),energyGroup=makeGroup(),calvinGroup=makeGroup();
- const basic=color=>new THREE.MeshBasicMaterial({color});
- const particle=(g,color,r=.065)=>mesh(g,new THREE.SphereGeometry(r,14,12),basic(color));
- const beam=(g,a,b,color)=>{const v=new THREE.Vector3(...a),end=new THREE.Vector3(...b),dir=end.clone().sub(v);const m=mesh(g,new THREE.CylinderGeometry(.018,.05,dir.length(),12,1,true),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.32,side:THREE.DoubleSide}));m.position.copy(v).add(end).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());return m};
- const moving=[];
- // Étape 1 : photons absorbés par les complexes pigmentaires des thylakoïdes.
- for(let i=0;i<5;i++){const x=-2.7+i*1.25;beam(photonGroup,[x,2.1,1],[x*.75,.62,.48],0xffd36e);const p=particle(photonGroup,0xffd36e);p.position.set(x,2.1,1);moving.push({m:p,a:new THREE.Vector3(x,2.1,1),b:new THREE.Vector3(x*.75,.62,.48),t:i/5})}
- // Étape 2 : oxydation de l'eau au PSII, libération d'O2 et transfert d'électrons.
- beam(waterGroup,[-3.1,-.25,1.15],[-1.55,-.25,.62],0x65c8f0);
- for(let i=0;i<3;i++){const p=particle(waterGroup,0xa7e5b3,.07);p.position.set(-1.5+i*.12,.48+i*.1,.65);moving.push({m:p,a:p.position.clone(),b:new THREE.Vector3(-2.2+i*.12,1.4+i*.12,.7),t:i/3})}
- const ePath=new THREE.CatmullRomCurve3([[-1.5,-.05,.72],[-.75,.15,.65],[0,.28,.62],[.85,.18,.62],[1.55,.05,.6]].map(p=>new THREE.Vector3(...p)));
- tube(waterGroup,[[-1.5,-.05,.72],[-.75,.15,.65],[0,.28,.62],[.85,.18,.62],[1.55,.05,.6]],.028,std(0x63bfe5,.35,{emissive:0x1c526d,emissiveIntensity:.65}),60);
- for(let i=0;i<4;i++){const p=particle(waterGroup,0x73c9f1,.052);moving.push({m:p,path:ePath,t:i/4})}
- // Étape 3 : gradient de protons, ATP-synthase et réduction du NADP+.
- for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const p=particle(energyGroup,0xf1a9c8,.045);p.position.set(Math.cos(a)*.26,Math.sin(a)*.26,.15+(i%3)*.025);moving.push({m:p,orbit:true,a:p.position.clone(),t:i/12})}
- ball(energyGroup,[1.55,-.25,.72],[.16,.22,.11],std(0xf5c96d,.3,{emissive:0x78531b,emissiveIntensity:.7}),20);
- beam(energyGroup,[1.55,-.68,.78],[1.55,-.05,.78],0xf1a9c8);
- const atp=particle(energyGroup,0xf5c96d,.1);moving.push({m:atp,a:new THREE.Vector3(1.55,-.05,.85),b:new THREE.Vector3(2.15,-.7,.85),t:0});
- const nadph=particle(energyGroup,0xa8d58a,.1);moving.push({m:nadph,a:new THREE.Vector3(2.15,.42,.65),b:new THREE.Vector3(2.75,.75,.65),t:.35});
- // Étape 4 : fixation du CO2 dans le stroma et sortie de G3P.
- const cyclePts=[];for(let i=0;i<=80;i++){const a=i/80*Math.PI*2;cyclePts.push([1.25*Math.cos(a),.78*Math.sin(a)-.05,.78])}
- tube(calvinGroup,cyclePts,.035,std(0xb78bdb,.35,{emissive:0x4c286b,emissiveIntensity:.5}),100);
- for(let i=0;i<3;i++){const p=particle(calvinGroup,0xd5b0f0,.075);moving.push({m:p,a:new THREE.Vector3(2.6,.65-i*.45,.8),b:new THREE.Vector3(1.35,.35-i*.2,.8),t:i/3})}
- const triose=particle(calvinGroup,0xe1c0ff,.11);moving.push({m:triose,a:new THREE.Vector3(.2,-.05,.82),b:new THREE.Vector3(-1.7,-.85,.82),t:.2});
+ // Repères des complexes : ils sont posés sur la même bande de membrane que les trajets animés.
+ const complexMat=phys(0xe4c77c,.3,{emissive:0x73521c,emissiveIntensity:.35});
+ const complexes=[[-2.05,.18,1.08,'PSII'],[-.65,.18,1.08,'b₆f'],[.72,.18,1.08,'PSI'],[1.75,.18,1.08,'FNR']];
+ const makeTextSprite=(text,color='#f2f7ee')=>{
+  const canvas=document.createElement('canvas');canvas.width=320;canvas.height=100;const ctx=canvas.getContext('2d');
+  ctx.fillStyle='rgba(8,19,13,.92)';ctx.strokeStyle=color;ctx.lineWidth=5;ctx.beginPath();ctx.roundRect(5,5,310,90,18);ctx.fill();ctx.stroke();
+  ctx.fillStyle=color;ctx.font='bold 42px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,160,52);
+  const texture=new THREE.CanvasTexture(canvas);const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthTest:false}));sprite.scale.set(.82,.26,1);return sprite;
+ };
+ complexes.forEach(([x,y,z,name])=>{ball(organ,[x,y,z],[.18,.16,.12],complexMat,20);const s=makeTextSprite(name,'#f5d58b');s.position.set(x,y+.34,z+.02);organ.add(s)});
+ const fixedLabel=(text,pos,color)=>{const s=makeTextSprite(text,color);s.scale.set(1.25,.32,1);s.position.set(...pos);organ.add(s)};
+ fixedLabel('STROMA',[0,1.24,1.08],'#bfe09f');
+ fixedLabel('LUMEN',[0,-1.08,1.08],'#8fd4f3');
+ fixedLabel('MEMBRANE THYLAKOÏDIENNE',[0,.48,1.1],'#d2e8c1');
+ // Les trajectoires et les molécules sont dessinées dans le repère du chloroplaste.
+ const groups=[];
+ const addStep=()=>{const g=new THREE.Group();organ.add(g);g.visible=false;groups.push(g);return g};
+ const stepWater=addStep(),stepElectrons=addStep(),stepEnergy=addStep(),stepSugar=addStep();
+ const makeMolecule=(parent,label,color,radius=.105)=>{
+  const g=new THREE.Group();parent.add(g);
+  const sphere=mesh(g,new THREE.SphereGeometry(radius,20,16),new THREE.MeshBasicMaterial({color}));
+  const tag=makeTextSprite(label,'#ffffff');tag.position.set(0,.22,0);tag.scale.set(.62,.2,1);g.add(tag);
+  return g;
+ };
+ const makeRoute=(parent,points,color)=>{
+  const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+  const line=mesh(parent,new THREE.TubeGeometry(curve,64,.018,8,false),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.9}));
+  const end=curve.getPoint(1),dir=curve.getTangent(1);
+  const head=mesh(parent,new THREE.ConeGeometry(.075,.2,12),new THREE.MeshBasicMaterial({color}));
+  head.position.copy(end);head.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);
+  return curve;
+ };
+ const movers=[];
+ const animate=(parent,label,color,points,phase=0,speed=.18)=>{
+  const curve=makeRoute(parent,points,color),m=makeMolecule(parent,label,color);
+  m.position.copy(curve.getPoint(phase));
+  movers.push({mesh:m,curve,t:phase,speed});return m;
+ };
+ // ÉTAPE 1 : H2O arrive au complexe d'évolution de l'oxygène du PSII.
+ makeRoute(stepWater,[[-2.9,-.72,1.18],[-2.55,-.48,1.18],[-2.18,.02,1.18]],0x72c9f0);
+ animate(stepWater,'H₂O',0x72c9f0,[[-2.9,-.72,1.2],[-2.55,-.48,1.2],[-2.18,.02,1.2]],0,.16);
+ makeRoute(stepWater,[[-2.12,.02,1.2],[-2.35,.58,1.2],[-2.72,.92,1.2]],0x9ee3bd);
+ animate(stepWater,'O₂',0x9ee3bd,[[-2.12,.02,1.2],[-2.35,.58,1.2],[-2.72,.92,1.2]],.2,.13);
+ makeRoute(stepWater,[[-2.12,.02,1.2],[-2.05,-.5,1.2],[-1.8,-.92,1.2]],0x72c9f0);
+ animate(stepWater,'H⁺',0x72c9f0,[[-2.12,.02,1.2],[-2.05,-.5,1.2],[-1.8,-.92,1.2]],.5,.13);
+ const waterE=makeRoute(stepWater,[[-2.0,.18,1.18],[-1.4,.18,1.18],[-.65,.18,1.18],[.72,.18,1.18]],0xf4d16f);
+ animate(stepWater,'e⁻',0xf4d16f,[[-2.0,.18,1.22],[-1.4,.18,1.22],[-.65,.18,1.22],[.72,.18,1.22]],.1,.2);
+ // ÉTAPE 2 : électrons le long de la chaîne ; une partie de l'énergie sert à accumuler H+ dans le lumen.
+ makeRoute(stepElectrons,[[-2.0,.18,1.2],[-1.4,.18,1.2],[-.65,.18,1.2],[.72,.18,1.2],[1.75,.18,1.2]],0xf4d16f);
+ animate(stepElectrons,'e⁻',0xf4d16f,[[-2.0,.18,1.23],[-1.4,.18,1.23],[-.65,.18,1.23],[.72,.18,1.23],[1.75,.18,1.23]],0,.2);
+ for(let i=0;i<4;i++){const x=-1.15+i*.55;animate(stepElectrons,'H⁺',0x72c9f0,[[x,.5,1.16],[x,.05,1.16],[x,-.55,1.16]],i*.22,.12)}
+ // ÉTAPE 3 : retour des protons via ATP-synthase ; ATP et NADPH sont produits côté stroma.
+ const atpSynthase=ball(stepEnergy,[1.95,-.02,1.23],[.2,.42,.18],phys(0xf1c96e,.28,{emissive:0x6d4c16,emissiveIntensity:.65}),24);
+ const synthaseTag=makeTextSprite('ATP-SYNTHASE','#f6d78e');synthaseTag.position.set(1.95,.52,1.24);synthaseTag.scale.set(1.05,.27,1);stepEnergy.add(synthaseTag);
+ for(let i=0;i<4;i++)animate(stepEnergy,'H⁺',0x72c9f0,[[1.55,-.78,1.22],[1.78,-.42,1.22],[1.95,-.04,1.22],[1.95,.55,1.22]],i*.22,.16);
+ animate(stepEnergy,'ADP + Pi',0xf3c66e,[[1.25,.92,1.22],[1.7,.92,1.22],[1.95,.72,1.22]],.1,.1);
+ animate(stepEnergy,'ATP',0xf3c66e,[[1.95,.58,1.25],[2.35,.78,1.25],[2.75,.94,1.25]],.4,.13);
+ animate(stepEnergy,'NADP⁺',0xc7a4ee,[[2.9,.05,1.2],[2.45,.2,1.2],[1.9,.18,1.2]],.2,.1);
+ animate(stepEnergy,'NADPH',0xa8d58a,[[1.9,.18,1.25],[2.35,.42,1.25],[2.85,.65,1.25]],.65,.12);
+ // ÉTAPE 4 : le CO2, l'ATP et le NADPH alimentent le cycle de Calvin ; du G3P en sort.
+ const cyclePts=[];for(let i=0;i<=80;i++){const a=i/80*Math.PI*2;cyclePts.push([.05+1.02*Math.cos(a),-.18+.63*Math.sin(a),1.2])}
+ const cycleCurve=new THREE.CatmullRomCurve3(cyclePts.map(p=>new THREE.Vector3(...p)));mesh(stepSugar,new THREE.TubeGeometry(cycleCurve,100,.025,8,false),new THREE.MeshBasicMaterial({color:0xb78bdb}));
+ const calvinTag=makeTextSprite('CYCLE DE CALVIN','#d9c0f6');calvinTag.position.set(.05,.7,1.22);calvinTag.scale.set(1.35,.3,1);stepSugar.add(calvinTag);
+ animate(stepSugar,'CO₂',0xc7a4ee,[[2.85,.75,1.22],[2.2,.55,1.22],[1.2,.25,1.22]],0,.12);
+ animate(stepSugar,'ATP',0xf3c66e,[[-2.8,.72,1.22],[-1.9,.62,1.22],[-.95,.2,1.22]],.3,.1);
+ animate(stepSugar,'NADPH',0xa8d58a,[[-2.8,-.72,1.22],[-1.9,-.5,1.22],[-.95,-.15,1.22]],.65,.1);
+ animate(stepSugar,'G3P',0xd6b8f4,[[.25,-.1,1.25],[.85,-.55,1.25],[1.75,-.85,1.25]],.1,.12);
+ animate(stepSugar,'ADP',0xf3c66e,[[-.95,.2,1.22],[-1.85,.5,1.22],[-2.65,.78,1.22]],.5,.1);
+ animate(stepSugar,'NADP⁺',0xc7a4ee,[[-.95,-.15,1.22],[-1.9,-.42,1.22],[-2.75,-.7,1.22]],.75,.1);
  const descriptions=[
- ['☀','1. La lumière est absorbée','Les pigments des photosystèmes, dans la membrane des thylakoïdes, absorbent des photons. Cette énergie excite des électrons.'],
- ['H₂O','2. L’eau est oxydée au photosystème II','Le photosystème II remplace ses électrons en oxydant l’eau. Cette réaction libère des protons et du dioxygène (O₂). Les électrons alimentent ensuite la chaîne de transport.'],
- ['ATP','3. La membrane produit ATP et NADPH','Le transfert d’électrons contribue à créer un gradient de H⁺ dans le lumen. Leur retour via l’ATP-synthase permet de produire l’ATP. Le NADP⁺ est réduit en NADPH du côté du stroma.'],
- ['CO₂','4. Le cycle de Calvin fixe le carbone','Dans le stroma, la Rubisco fixe le CO₂ sur le RuBP. L’ATP et le NADPH permettent ensuite de produire du G3P, un triose phosphate précurseur des glucides.']
+ ['H₂O','1. L’eau arrive au photosystème II','La molécule H₂O suit la flèche bleue jusqu’au PSII. Elle est scindée : ses électrons alimentent la chaîne, ses protons sont libérés dans le lumen et l’oxygène O₂ est relâché.'],
+ ['e⁻','2. Les électrons circulent dans la membrane','Les électrons passent du PSII vers le complexe cytochrome b₆f puis le PSI et la FNR. Le transfert d’électrons contribue au déplacement de protons du stroma vers le lumen, où ils s’accumulent.'],
+ ['ATP','3. L’ATP et le NADPH sont fabriqués','Les H⁺ retournent du lumen vers le stroma par l’ATP-synthase : ADP + Pi devient ATP. À la FNR, NADP⁺ reçoit des électrons et un proton pour devenir NADPH. Ces deux molécules gagnent ensuite le stroma.'],
+ ['G3P','4. Le cycle de Calvin fabrique des précurseurs de sucres','Dans le stroma, le CO₂ est fixé par la Rubisco. L’ATP et le NADPH sont consommés pour réduire le carbone et produire du G3P. Une partie du G3P sert à fabriquer des glucides ; ADP et NADP⁺ sont recyclés.']
  ];
- const pathwayDiagrams=[
- `<svg viewBox="0 0 900 250" role="img" aria-label="Les photons atteignent les photosystèmes dans la membrane des thylakoïdes"><text x="24" y="25" class="zone">STROMA</text><text x="24" y="232" class="zone">LUMEN DU THYLAKOÏDE</text><path d="M25 112 H875" class="membrane"/><path d="M25 126 H875" class="membrane2"/><rect x="245" y="85" width="125" height="66" rx="12" class="node"/><text x="307" y="111" class="nodeText">PHOTOSYSTÈME</text><text x="307" y="128" class="nodeText">II · P680</text><rect x="625" y="85" width="125" height="66" rx="12" class="node"/><text x="687" y="111" class="nodeText">PHOTOSYSTÈME</text><text x="687" y="128" class="nodeText">I · P700</text><g class="arrow"><path d="M285 42 L300 78" class="orange"/><path d="M665 42 L680 78" class="orange"/></g><text x="265" y="35" class="label">☀ photons</text><text x="646" y="35" class="label">☀ photons</text><path d="M372 117 H615" class="arrow green"/><text x="490" y="99" class="small" text-anchor="middle">électrons excités (e⁻)</text><text x="450" y="183" class="small" text-anchor="middle">Les pigments chlorophylliens captent l’énergie lumineuse.</text><text x="450" y="202" class="small" text-anchor="middle">L’énergie permet d’élever les électrons à un niveau énergétique supérieur.</text><g transform="translate(278 42)"><circle r="13" fill="#f3d16f" stroke="#fff0b0" stroke-width="2"/><text x="0" y="1" class="moltext">hν</text><animateMotion path="M0 0 L28 48" dur="1.8s" repeatCount="indefinite"/></g><g transform="translate(475 111)"><circle r="12" fill="#83c9ed" stroke="#d7f3ff" stroke-width="2"/><text x="0" y="1" class="moltext">e⁻</text><animateMotion path="M0 0 L335 0" dur="2.4s" repeatCount="indefinite"/></g><g transform="translate(435 80)"><circle r="11" fill="#a8d58a" stroke="#e4f5d6" stroke-width="2"/><text x="0" y="1" class="moltext">O₂</text><animateMotion path="M0 0 L75 -35" dur="2.8s" repeatCount="indefinite"/></g><g transform="translate(402 212)"><circle r="12" fill="#83c9ed" stroke="#d7f3ff" stroke-width="2"/><text x="0" y="1" class="moltext">H⁺</text><animateMotion path="M0 0 L0 -58" dur="2s" repeatCount="indefinite"/></g><g transform="translate(170 60)"><circle r="12" fill="#c5a5ed" stroke="#f0e5ff" stroke-width="2"/><text x="0" y="1" class="moltext">CO₂</text><animateMotion path="M0 0 L170 0" dur="2.2s" repeatCount="indefinite"/></g></svg>`,
- `<svg viewBox="0 0 900 250" role="img" aria-label="L'eau est oxydée au photosystème deux et libère oxygène, protons et électrons"><text x="20" y="25" class="zone">STROMA</text><text x="20" y="232" class="zone">LUMEN THYLAKOÏDIEN</text><path d="M25 104 H875" class="membrane"/><path d="M25 118 H875" class="membrane2"/><rect x="315" y="78" width="150" height="70" rx="12" class="node"/><text x="390" y="105" class="nodeText">PHOTOSYSTÈME II</text><text x="390" y="123" class="nodeText">P680</text><circle cx="125" cy="183" r="29" class="molecule"/><text x="125" y="183" class="moltext">H₂O</text><path d="M158 183 H300 Q330 183 350 151" class="arrow blue"/><text x="220" y="166" class="small">oxydation de l’eau</text><circle cx="515" cy="55" r="25" class="molecule"/><text x="515" y="55" class="moltext">O₂</text><path d="M435 80 Q470 48 488 55" class="arrow blue"/><text x="550" y="59" class="small">dioxygène libéré</text><circle cx="345" cy="196" r="20" class="molecule"/><text x="345" y="196" class="moltext">H⁺</text><circle cx="405" cy="196" r="20" class="molecule"/><text x="405" y="196" class="moltext">H⁺</text><path d="M390 150 V170" class="arrow blue"/><path d="M468 111 H830" class="arrow green"/><text x="655" y="93" class="small" text-anchor="middle">e⁻ transmis à la chaîne de transport</text><text x="650" y="215" class="small" text-anchor="middle">Bilan : l’eau fournit les électrons ; O₂ et H⁺ sont libérés.</text></svg>`,
- `<svg viewBox="0 0 900 270" role="img" aria-label="Gradient de protons, synthèse d'ATP et réduction du NADP plus en NADPH"><text x="20" y="24" class="zone">STROMA · côté où se forme le NADPH</text><text x="20" y="254" class="zone">LUMEN · accumulation des H⁺</text><path d="M25 126 H875" class="membrane"/><path d="M25 140 H875" class="membrane2"/><g><circle cx="100" cy="185" r="16" class="molecule"/><text x="100" y="185" class="moltext">H⁺</text><circle cx="150" cy="205" r="16" class="molecule"/><text x="150" y="205" class="moltext">H⁺</text><circle cx="200" cy="180" r="16" class="molecule"/><text x="200" y="180" class="moltext">H⁺</text><circle cx="250" cy="210" r="16" class="molecule"/><text x="250" y="210" class="moltext">H⁺</text></g><rect x="340" y="100" width="125" height="68" rx="12" class="node"/><text x="402" y="127" class="nodeText">ATP</text><text x="402" y="144" class="nodeText">SYNTHASE</text><path d="M402 205 V174" class="arrow blue"/><text x="402" y="91" class="small" text-anchor="middle">retour des H⁺</text><rect x="510" y="35" width="145" height="48" rx="10" class="tag"/><text x="582" y="59" class="tagText">ADP + Pi → ATP</text><path d="M465 120 H510" class="arrow orange"/><rect x="700" y="35" width="170" height="48" rx="10" class="tag"/><text x="785" y="59" class="tagText">NADP⁺ + e⁻ + H⁺</text><path d="M785 85 V105" class="arrow purple"/><rect x="720" y="105" width="130" height="39" rx="9" class="tag"/><text x="785" y="125" class="tagText">NADPH</text><text x="585" y="190" class="small" text-anchor="middle">Le gradient de H⁺ stocke une énergie</text><text x="585" y="207" class="small" text-anchor="middle">utilisée par l’ATP-synthase.</text></svg>`,
- `<svg viewBox="0 0 900 280" role="img" aria-label="Cycle de Calvin dans le stroma : fixation du dioxyde de carbone, réduction et régénération du RuBP"><text x="20" y="24" class="zone">STROMA DU CHLOROPLASTE</text><ellipse cx="450" cy="148" rx="205" ry="104" fill="none" stroke="#718e65" stroke-width="2" stroke-dasharray="7 7"/><rect x="355" y="40" width="190" height="48" rx="10" class="node"/><text x="450" y="60" class="nodeText">FIXATION DU CO₂</text><text x="450" y="76" class="small" text-anchor="middle">Rubisco · CO₂ + RuBP</text><path d="M450 90 V112" class="arrow green"/><rect x="355" y="115" width="190" height="43" rx="10" class="tag"/><text x="450" y="137" class="tagText">3-PGA (APG)</text><path d="M550 138 Q625 145 600 190" class="arrow purple"/><text x="666" y="155" class="small">ATP + NADPH</text><text x="666" y="171" class="small">→ ADP + NADP⁺</text><rect x="485" y="190" width="150" height="42" rx="10" class="node"/><text x="560" y="211" class="nodeText">G3P</text><path d="M480 210 H330" class="arrow orange"/><text x="260" y="199" class="small" text-anchor="middle">une partie sort</text><text x="260" y="215" class="small" text-anchor="middle">vers la synthèse</text><text x="260" y="231" class="small" text-anchor="middle">des glucides</text><path d="M550 232 Q450 270 350 220 Q285 180 350 100" class="arrow green"/><text x="450" y="265" class="small" text-anchor="middle">Le reste du G3P sert à régénérer le RuBP.</text><circle cx="170" cy="60" r="27" class="molecule"/><text x="170" y="60" class="moltext">CO₂</text><path d="M200 60 H345" class="arrow green"/><text x="170" y="103" class="small" text-anchor="middle">carbone de l’air</text></svg>`
- ];
-
  let activeStep=0;
- function setMechanismStep(n){activeStep=Math.max(0,Math.min(3,n));mechanismGroups.forEach((g,i)=>g.visible=i===activeStep);moving.forEach(p=>{p.m.visible=mechanismGroups[activeStep].visible});const d=descriptions[activeStep];document.getElementById('mechanism-pathway').innerHTML=pathwayDiagrams[activeStep];document.getElementById('mechanism-symbol').textContent=d[0];document.getElementById('mechanism-title').textContent=d[1];document.getElementById('mechanism-text').textContent=d[2];document.getElementById('mechanism-status').textContent='ÉTAPE '+(activeStep+1)+' / 4';document.querySelectorAll('.mechanism-step').forEach((b,i)=>b.classList.toggle('active',i===activeStep));document.getElementById('mechanism-prev').disabled=activeStep===0;document.getElementById('mechanism-next').textContent=activeStep===3?'Recommencer ↺':'Étape suivante →'}
- w.updateFns.push(dt=>{for(const p of moving){if(!p.m.parent.visible)continue;p.t=(p.t+dt*.22)%1;if(p.path)p.m.position.copy(p.path.getPoint(p.t));else if(p.orbit){p.m.position.x=Math.cos(p.t*Math.PI*2)*.26;p.m.position.y=Math.sin(p.t*Math.PI*2)*.26}else if(p.a&&p.b)p.m.position.lerpVectors(p.a,p.b,p.t)}});
+ function setMechanismStep(n){
+  activeStep=Math.max(0,Math.min(3,n));
+  groups.forEach((g,i)=>g.visible=i===activeStep);
+  const d=descriptions[activeStep];
+  document.getElementById('mechanism-symbol').textContent=d[0];
+  document.getElementById('mechanism-title').textContent=d[1];
+  document.getElementById('mechanism-text').textContent=d[2];
+  document.getElementById('mechanism-status').textContent='ÉTAPE '+(activeStep+1)+' / 4';
+  document.querySelectorAll('.mechanism-step').forEach((b,i)=>b.classList.toggle('active',i===activeStep));
+  document.getElementById('mechanism-prev').disabled=activeStep===0;
+  document.getElementById('mechanism-next').textContent=activeStep===3?'Recommencer ↺':'Étape suivante →';
+ }
+ w.updateFns.push(dt=>{for(const m of movers){if(!m.mesh.visible)continue;m.t=(m.t+dt*m.speed)%1;m.mesh.position.copy(m.curve.getPoint(m.t));}});
  chloroplastMechanism={setStep:setMechanismStep};setMechanismStep(0);
  organ.rotation.x=.16;w.controls.target.set(0,0,0);w.camera.position.set(0,1.2,9.5);
 }
