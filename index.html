@@ -166,6 +166,11 @@ function makeAnatomy(w){
  const stoma=new THREE.Group();stoma.position.set(-2.45,-1.42,.83);stoma.rotation.z=.12;root.add(stoma);
  ball(stoma,[-.18,0,0],[.18,.34,.12],phys(0x58b9a2,.48),28);ball(stoma,[.18,0,0],[.18,.34,.12],phys(0x4e8d55,.48),28);
  ball(stoma,[0,0,.08],[.07,.23,.04],std(0x101a12,.8),20);
+ // Trajets visibles sur le modèle : eau dans les nervures, CO2 depuis un stomate vers le mésophylle.
+ tube(root,[[0,-3.35,.42],[0,-2.55,.39],[0,-1.55,.34],[0,-.55,.31],[0,.5,.29],[0,1.35,.28]],.045,std(0x54b7e8,.3),64);
+ tube(root,[[-2.25,-1.35,.55],[-1.85,-1.05,.51],[-1.15,-.7,.47],[-.35,-.3,.44],[.35,.15,.4]],.04,std(0xb78bdb,.3),48);
+ const waterMark=ball(root,[0,-2.9,.48],[.09,.09,.09],std(0x54b7e8,.25),16);waterMark.userData.flow="water";
+ const co2Mark=ball(root,[-2.2,-1.3,.6],[.09,.09,.09],std(0xb78bdb,.25),16);co2Mark.userData.flow="co2";
  // Cuticle sheen on outer surface.
  const cuticle=mesh(root,new THREE.BoxGeometry(7.5,.035,2.1),phys(0xc0c98e,.3,{transparent:true,opacity:.28}),[0,1.59,0]);cuticle.scale.z=.75;
  root.rotation.y=-.12;w.controls.target.set(0,0,0);w.camera.position.set(0,.9,9.3);
