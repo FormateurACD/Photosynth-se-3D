@@ -59,6 +59,13 @@ main{max-width:1250px;margin:auto;padding:0 22px 45px}
  </div>
  <div class="foot"><span>Modèle 3D pédagogique stylisé · schéma non à l'échelle</span><div class="actions"><button class="action active" id="motion">Ⅱ Pause</button><button class="action" id="reset">↺ Réinitialiser la vue</button></div></div>
 </main>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
@@ -194,7 +201,7 @@ const configs=[['view-leaf',createLeaf],['view-cut',createCut],['view-chloro',cr
 for(const [id,build] of configs){const el=document.getElementById(id);const api=baseScene(el);build(api)}
 animate();
 const tabs=[...document.querySelectorAll('[role=tab]')],panels=[...document.querySelectorAll('[role=tabpanel]')];
-tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>{tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));panels[j].classList.toggle('active',i===j)});Object.values(scenes).forEach(s=>s.renderer.setSize(s.renderer.domElement.parentElement.clientWidth,s.renderer.domElement.parentElement.clientHeight));});});
+tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>{tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));panels[j].classList.toggle('active',i===j)});Object.values(scenes).forEach(s=>{const el=s.renderer.domElement.parentElement;const w=el.clientWidth;const h=el.clientHeight;if(w>0&&h>0){s.camera.aspect=w/h;s.camera.updateProjectionMatrix();s.renderer.setSize(w,h);}});});});
 document.getElementById('motion').addEventListener('click',e=>{paused=!paused;e.currentTarget.textContent=paused?'▶ Lecture':'Ⅱ Pause';e.currentTarget.classList.toggle('active',!paused)});
 document.getElementById('reset').addEventListener('click',()=>{for(const api of Object.values(scenes)){api.controls.reset();api.controls.target.set(0,0,0);api.camera.position.set(0,1.5,8.5)}});
 </script>
