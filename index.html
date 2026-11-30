@@ -14,7 +14,7 @@ main{padding-bottom:48px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 
 .stage{height:min(68vw,700px);min-height:440px;position:relative;background:radial-gradient(ellipse at 50% 45%,#27392a,#0b130e 70%);overflow:hidden}.stage canvas{display:block;width:100%;height:100%;outline:0}.hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:15px;background:linear-gradient(180deg,#07100b99,transparent 20%,transparent 77%,#07100b99)}.hudtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.readout{background:#0b160fd9;border:1px solid #465d48;border-radius:9px;padding:9px 12px;color:#d9e6d5;font:10px/1.7 'DM Mono',monospace;backdrop-filter:blur(8px)}.readout b{color:#c3dfa5;font-weight:500}.viewname{font:10px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#d6e2d0;text-shadow:0 2px 6px #000}
 .callouts{position:absolute;right:17px;top:23%;width:205px;display:flex;flex-direction:column;gap:7px;pointer-events:none}.callouts span{display:block;border:1px solid #64755b;background:#0a150fdf;border-radius:8px;padding:8px 10px;color:#e5eddf;font-size:10px;line-height:1.35;box-shadow:0 4px 16px #0005;backdrop-filter:blur(8px)}.callouts b{display:block;color:#c3dfa5;font:10px 'DM Mono',monospace;margin-bottom:2px}.callouts .blue b{color:#a1d9f0}.callouts .gold b{color:#f0d093}.callouts .purple b{color:#d4bdf1}
 .info{padding:18px 22px 22px;border-top:1px solid #2b4030;display:grid;grid-template-columns:1.2fr 1fr;gap:18px}.info h3{margin:0 0 6px;font-size:14px}.info p{margin:0;color:#b2c0b0;font-size:13px;line-height:1.7}.fact{border:1px solid #42563e;border-radius:11px;padding:13px 15px;background:#111e15}.fact small{font:10px 'DM Mono',monospace;color:#c3dfa5;text-transform:uppercase;letter-spacing:.1em}.fact strong{display:block;margin-top:6px;line-height:1.55;font-size:15px}.fact span{display:block;color:#aab9a6;font-size:11px;margin-top:5px}
-.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0;color:#9eae9d;font-size:11px}.controls div{display:flex;gap:8px}.tool{padding:9px 12px;font-size:11px}.note{font:10px 'DM Mono',monospace;color:#95a391}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0;color:#9eae9d;font-size:11px}.controls div{display:flex;gap:8px}.tool{padding:9px 12px;font-size:11px}.flowkey{display:flex;gap:8px 16px;flex-wrap:wrap;padding:11px 18px;border-top:1px solid #2b4030;background:#0b150f;color:#c0cdbd;font:10px 'DM Mono',monospace}.flowkey span{display:inline-flex;align-items:center;gap:6px}.flowkey i{width:9px;height:9px;border-radius:50%;display:inline-block;box-shadow:0 0 9px currentColor}.flowkey .water{color:#65c8f0}.flowkey .light{color:#ffd36e}.flowkey .gas{color:#d8e6e2}.flowkey .sugar{color:#d2a8f3}.flowkey .oxygen{color:#a7e5b3}.note{font:10px 'DM Mono',monospace;color:#95a391}
 @media(max-width:720px){header{padding-top:26px}.stage{height:540px;min-height:440px}.heading{display:block}.scale{display:inline-block;margin-top:10px}.info{grid-template-columns:1fr}.callouts{right:8px;top:22%;width:155px;gap:5px}.callouts span{padding:6px 7px;font-size:9px}.callouts b{font-size:9px}.hud{padding:9px}.readout{font-size:9px}.viewname{font-size:9px}}
 </style>
 </head>
@@ -47,6 +47,7 @@ main{padding-bottom:48px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 
    <div class="info"><div><h3>Deux compartiments fonctionnels</h3><p>Les réactions photochimiques se déroulent dans la membrane des thylakoïdes : les photosystèmes, la chaîne de transport d'électrons et l'ATP-synthase y participent. Le lumen accumule des protons. Dans le stroma, le cycle de Calvin utilise l'ATP et le NADPH pour incorporer le CO₂ dans des molécules organiques.</p></div><div class="fact"><small>Organisation fonctionnelle</small><strong>Membrane thylakoïdienne : conversion énergétique<br>Stroma : fixation du carbone</strong><span>Le dioxygène libéré provient de l'oxydation de l'eau au niveau du photosystème II.</span></div></div>
   </section>
  </div>
+ <div class="flowkey" aria-label="Légende des flux animés"><span class="light"><i></i>PHOTONS</span><span class="water"><i></i>EAU · H₂O</span><span class="gas"><i></i>CO₂</span><span class="sugar"><i></i>SUCRES</span><span class="oxygen"><i></i>O₂</span></div>
  <div class="controls"><span>Interaction : glisser = rotation · molette/pincer = zoom · clic droit/glisser = déplacer</span><div><button class="tool" id="pause">Ⅱ Pause rotation</button><button class="tool" id="reset">↺ Réinitialiser</button></div></div>
  <div class="note">Modèles 3D procéduraux à vocation pédagogique · morphologie simplifiée · non destinés au diagnostic ou à la mesure scientifique.</div>
 </main>
@@ -83,6 +84,17 @@ function leafTexture(){
  for(let i=0;i<900;i++){const px=Math.random()*1024,py=Math.random()*1024;x.fillStyle='rgba(20,54,24,.10)';x.beginPath();x.ellipse(px,py,1+Math.random()*2,1+Math.random()*3,Math.random()*3,0,Math.PI*2);x.fill()}
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;
 }
+
+// Flux animés : une ligne colorée matérialise le trajet et des particules le parcourent.
+function addFlow(w,parent,points,color,{radius=.018,count=4,speed=.22,opacity=.9}={}){
+ const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+ const line=mesh(parent,new THREE.TubeGeometry(curve,64,radius,7,false),new THREE.MeshBasicMaterial({color,transparent:true,opacity}));
+ const particles=[];
+ for(let i=0;i<count;i++){const p=mesh(parent,new THREE.SphereGeometry(radius*3.1,12,10),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.98}));particles.push({mesh:p,t:i/count})}
+ w.updateFns.push(dt=>{for(const p of particles){p.t=(p.t+dt*speed)%1;p.mesh.position.copy(curve.getPoint(p.t))}});
+ return line;
+}
+
 function makeLeaf(w){
  const group=new THREE.Group();w.scene.add(group);
  const N=100,M=56,positions=[],uv=[],indices=[];
@@ -112,6 +124,12 @@ function makeLeaf(w){
   const g=new THREE.Group();g.position.set(x,y,z);g.rotation.z=(Math.random()-.5)*.8;group.add(g);
   ball(g,[-.025,0,.008],[.022,.052,.018],guard,16);ball(g,[.025,0,.008],[.022,.052,.018],guard,16);ball(g,[0,0,.022],[.012,.045,.009],pore,12);
  }
+ // Flux à l'échelle de la feuille : montée de la sève brute, export des sucres et échanges stomatiques.
+ addFlow(w,group,[[0,-3.25,.25],[0,-2.1,.24],[0,-.8,.24],[0,.8,.24],[0,2.1,.2]],0x65c8f0,{radius:.018,count:6,speed:.12});
+ addFlow(w,group,[[0,.55,.3],[0,-.8,.31],[0,-2.2,.25],[0,-3.55,.18]],0xc99aef,{radius:.017,count:5,speed:.14});
+ addFlow(w,group,[[2.9,.45,.65],[2.25,.45,.55],[1.55,.45,.38],[.95,.45,.3]],0xd8e6e2,{radius:.014,count:4,speed:.16});
+ addFlow(w,group,[[.95,.05,.35],[1.55,.05,.48],[2.2,.05,.62],[2.9,.05,.75]],0xa7e5b3,{radius:.014,count:4,speed:.15});
+ for(let i=0;i<5;i++){const x=-1.5+i*.72;addFlow(w,group,[[x,3.2,1.05],[x*.9,2.35,.72],[x*.8,1.5,.38]],0xffd36e,{radius:.012,count:2,speed:.18})}
  group.rotation.x=-.1;group.position.y=.2;w.controls.target.set(0,-.1,0);w.camera.position.set(0,.8,8.2);
 }
 function makeAnatomy(w){
@@ -142,6 +160,12 @@ function makeAnatomy(w){
  ball(stoma,[0,0,.08],[.07,.23,.04],std(0x101a12,.8),20);
  // Cuticle sheen on outer surface.
  const cuticle=mesh(root,new THREE.BoxGeometry(7.5,.035,2.1),phys(0xc0c98e,.3,{transparent:true,opacity:.28}),[0,1.59,0]);cuticle.scale.z=.75;
+ // Trajets dans la coupe : eau du xylème vers les tissus, CO₂ depuis le stomate, O₂ en sortie.
+ addFlow(w,root,[[.1,.55,.15],[.1,.95,.25],[.1,1.35,.25],[.1,1.7,.25]],0x65c8f0,{radius:.018,count:4,speed:.13});
+ addFlow(w,root,[[-2.45,-1.2,1.02],[-2.1,-.95,.95],[-1.55,-.55,.8],[-1.0,-.15,.55],[0,.45,.45]],0xd8e6e2,{radius:.016,count:5,speed:.13});
+ addFlow(w,root,[[-.05,.45,.45],[-1.0,-.15,.55],[-1.7,-.65,.85],[-2.25,-1.0,1.0],[-2.65,-1.35,1.1]],0xa7e5b3,{radius:.014,count:4,speed:.15});
+ addFlow(w,root,[[.25,.35,.55],[.25,-.05,.62],[.25,-.4,.62],[.25,-.75,.62]],0xc99aef,{radius:.015,count:4,speed:.13});
+ for(let i=0;i<4;i++){const x=-2.7+i*1.7;addFlow(w,root,[[x,2.45,.5],[x,1.95,.5],[x,1.45,.5]],0xffd36e,{radius:.012,count:2,speed:.18})}
  root.rotation.y=-.12;w.controls.target.set(0,0,0);w.camera.position.set(0,.9,9.3);
 }
 function makeChloroplast(w){
@@ -172,6 +196,13 @@ function makeChloroplast(w){
  // A small number of luminous protein-complex markers on the thylakoid membranes.
  const protein=phys(0xd5c37c,.3,{emissive:0x73521c,emissiveIntensity:.3});
  for(const stack of stacks)for(let i=0;i<3;i++){const a=i/3*Math.PI*2;ball(stack,[Math.cos(a)*.47,Math.sin(a)*.47,.5],[.09,.065,.045],protein,16)}
+ // Dans le chloroplaste : photons et eau alimentent les réactions thylakoïdiennes ;
+ // l'O₂ est libéré, tandis que le CO₂ rejoint le stroma où le carbone est assimilé.
+ addFlow(w,organ,[[-.2,2.15,.55],[-.2,1.45,.55],[-.35,.95,.48],[-.45,.58,.42]],0xffd36e,{radius:.018,count:4,speed:.18});
+ addFlow(w,organ,[[-3.4,-.25,.5],[-2.5,-.2,.48],[-1.7,-.1,.45],[-1.0,.0,.4]],0x65c8f0,{radius:.018,count:4,speed:.15});
+ addFlow(w,organ,[[-.55,.55,.5],[-1.15,.85,.58],[-1.9,1.15,.62],[-2.7,1.35,.62]],0xa7e5b3,{radius:.015,count:4,speed:.15});
+ addFlow(w,organ,[[3.35,.35,.4],[2.65,.35,.4],[2.05,.35,.4],[1.35,.35,.4]],0xd8e6e2,{radius:.015,count:4,speed:.14});
+ addFlow(w,organ,[[2.5,-.95,.45],[1.8,-.85,.45],[1.1,-.75,.45],[.45,-.65,.45]],0xc99aef,{radius:.017,count:4,speed:.12});
  organ.rotation.x=.16;w.controls.target.set(0,0,0);w.camera.position.set(0,1.2,9.5);
 }
 function render(){requestAnimationFrame(render);for(const w of Object.values(worlds)){const dt=Math.min(w.clock.getDelta(),.05);if(!paused){w.controls.update();for(const f of w.updateFns)f(dt)}w.renderer.render(w.scene,w.camera)}}
