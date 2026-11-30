@@ -79,7 +79,7 @@ main{padding-bottom:48px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
-const worlds={};let paused=false;let chloroplastMechanism=null;let leafFlowControl=null;
+const worlds={};let paused=false;let chloroplastMechanism=null;let leafFlowControl=null;let anatomyFlowControl=null;
 const std=(color,roughness=.55,extra={})=>new THREE.MeshStandardMaterial({color,roughness,...extra});
 const phys=(color,roughness=.4,extra={})=>new THREE.MeshPhysicalMaterial({color,roughness,clearcoat:.22,clearcoatRoughness:.35,...extra});
 function world(id){
@@ -177,14 +177,21 @@ function makeAnatomy(w){
  const stoma=new THREE.Group();stoma.position.set(-2.45,-1.42,.83);stoma.rotation.z=.12;root.add(stoma);
  tagStructure(ball(stoma,[-.18,0,0],[.18,.34,.12],phys(0x58b9a2,.48),28),'stomata');tagStructure(ball(stoma,[.18,0,0],[.18,.34,.12],phys(0x4e8d55,.48),28),'stomata');
  tagStructure(ball(stoma,[0,0,.08],[.07,.23,.04],std(0x101a12,.8),20),'stomata');
- // Les trajets de l'eau et du CO₂ sont expliqués sous la coupe ; aucune barre ne masque les tissus.
+ // Les trajets animés sont superposés à la coupe uniquement lorsqu'on les sélectionne.
+ const anatomyFlowGroups={water:new THREE.Group(),co2:new THREE.Group()};
+ root.add(anatomyFlowGroups.water,anatomyFlowGroups.co2);
+ const addAnatomyFlow=(parent,pts,color)=>{const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));tube(parent,pts,.035,new THREE.MeshBasicMaterial({color}),56);const beads=[];for(let i=0;i<4;i++){const bead=mesh(parent,new THREE.SphereGeometry(.085,16,12),new THREE.MeshBasicMaterial({color,emissive:color,emissiveIntensity:.35}),[0,0,0]);beads.push({bead,t:i/4,curve});}return beads};
+ const anatomyMovers=[...addAnatomyFlow(anatomyFlowGroups.water,[[.1,-.38,.68],[.1,-.05,.68],[.1,.42,.68],[.1,.82,.68],[.1,1.15,.68]],0x32b9ff),...addAnatomyFlow(anatomyFlowGroups.co2,[[-2.45,-1.42,.98],[-2.1,-1.12,.98],[-1.45,-.82,.98],[-.7,-.52,.98],[.05,-.28,.98]],0xffa52f)];
+ anatomyFlowGroups.water.visible=true;anatomyFlowGroups.co2.visible=false;
+ w.updateFns.push(dt=>anatomyMovers.forEach(m=>{m.t=(m.t+dt*.2)%1;m.bead.position.copy(m.curve.getPoint(m.t));}));
+ anatomyFlowControl={show:(which)=>{anatomyFlowGroups.water.visible=which!=='co2';anatomyFlowGroups.co2.visible=which!=='water';}};
  // Cuticle sheen on outer surface.
  const cuticle=mesh(root,new THREE.BoxGeometry(7.5,.035,2.1),phys(0xc0c98e,.3,{transparent:true,opacity:.28}),[0,1.59,0]);cuticle.scale.z=.75;tagStructure(cuticle,'epidermis');
  // Sélection directe des tissus par toucher/clic sur le modèle 3D.
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let down=null;
  w.renderer.domElement.style.cursor='pointer';
  w.renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};});
- w.renderer.domElement.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(moved>7)return;const rect=w.renderer.domElement.getBoundingClientRect();pointer.set(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1);raycaster.setFromCamera(pointer,w.camera);const hit=raycaster.intersectObject(root,true).find(h=>h.object.userData.anatomyKey);if(hit)selectAnatomyStructure(hit.object.userData.anatomyKey);});
+ w.renderer.domElement.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(moved>7)return;const rect=w.renderer.domElement.getBoundingClientRect();pointer.set(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1);raycaster.setFromCamera(pointer,w.camera);const hit=raycaster.intersectObject(root,true).map(h=>{let o=h.object;while(o&& !o.userData.anatomyKey)o=o.parent;return o?{object:o}:null;}).find(Boolean);if(hit)selectAnatomyStructure(hit.object.userData.anatomyKey);});
  root.rotation.y=-.12;w.controls.target.set(0,0,0);w.camera.position.set(0,.9,9.3);
 }
 function makeChloroplast(w){
@@ -335,7 +342,7 @@ const anatomyInfo={xylem:["Xylème","Conduit la sève brute : l'eau et les ions 
 const anatomyFlows={water:"Eau : racines → xylème du pétiole et des nervures → parois humides du mésophylle → évaporation dans les lacunes → sortie possible par les stomates.",co2:"CO₂ : air extérieur → ostiole du stomate → chambre sous-stomatique → lacunes du parenchyme lacuneux → dissolution dans les films d'eau → cellules du mésophylle → chloroplastes.",both:"Eau : xylème → parois du mésophylle → lacunes → stomates. CO₂ : air → stomates → lacunes → parois humides → cellules du mésophylle → chloroplastes."};
 function selectAnatomyStructure(key){const d=anatomyInfo[key];if(!d)return;document.querySelectorAll(".anatomy-pick").forEach(x=>x.classList.toggle("active",x.dataset.anatomy===key));document.getElementById("anatomy-title").textContent=d[0];document.getElementById("anatomy-text").textContent=d[1];}
 document.querySelectorAll(".anatomy-pick").forEach(b=>b.addEventListener("click",()=>selectAnatomyStructure(b.dataset.anatomy)));
-document.querySelectorAll(".anatomy-flow").forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.anatomyFlow;document.querySelectorAll(".anatomy-flow").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("anatomy-flow-text").textContent=anatomyFlows[f];}));
+document.querySelectorAll(".anatomy-flow").forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.anatomyFlow;document.querySelectorAll(".anatomy-flow").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("anatomy-flow-text").textContent=anatomyFlows[f];anatomyFlowControl?.show(f==='both'?'all':f);}));
 
 
 document.getElementById('pause').addEventListener('click',e=>{paused=!paused;e.currentTarget.textContent=paused?'▶ Reprendre':'Ⅱ Pause rotation'});
