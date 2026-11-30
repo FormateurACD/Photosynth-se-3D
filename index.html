@@ -232,8 +232,8 @@ const tabs=[...document.querySelectorAll('[role=tab]')],panels=[...document.quer
 tabs.forEach((tab,i)=>tab.addEventListener('click',()=>{tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));panels[j].classList.toggle('active',i===j)});for(const w of Object.values(worlds)){const width=w.el.clientWidth,height=w.el.clientHeight;if(width&&height){w.camera.aspect=width/height;w.camera.updateProjectionMatrix();w.renderer.setSize(width,height)}}}));
 
 document.querySelectorAll('.mechanism-step').forEach(b=>b.addEventListener('click',()=>chloroplastMechanism?.setStep(Number(b.dataset.step))));
-document.getElementById('mechanism-prev').addEventListener('click',()=>chloroplastMechanism?.setStep(Number(document.getElementById('mechanism-status').textContent.match(/\\d+/)[0])-2));
-document.getElementById('mechanism-next').addEventListener('click',()=>{const n=Number(document.getElementById('mechanism-status').textContent.match(/\\d+/)[0])-1;chloroplastMechanism?.setStep((n+1)%4)});
+document.getElementById('mechanism-prev').addEventListener('click',()=>chloroplastMechanism?.setStep(Number(document.querySelector('.mechanism-step.active').dataset.step)-1));
+document.getElementById('mechanism-next').addEventListener('click',()=>{const n=Number(document.querySelector('.mechanism-step.active').dataset.step);chloroplastMechanism?.setStep((n+1)%4)});
 \ndocument.getElementById('pause').addEventListener('click',e=>{paused=!paused;e.currentTarget.textContent=paused?'▶ Reprendre':'Ⅱ Pause rotation'});
 document.getElementById('reset').addEventListener('click',()=>{const poses=[[[0,.8,8.2],[0,-.1,0]],[[0,.9,9.3],[0,0,0]],[[0,1.2,9.5],[0,0,0]]];Object.values(worlds).forEach((w,i)=>{w.camera.position.set(...poses[i][0]);w.controls.target.set(...poses[i][1]);w.controls.update()})});
 </script>
