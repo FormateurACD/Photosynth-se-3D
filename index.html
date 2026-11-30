@@ -74,7 +74,7 @@ const scenes={};
 let paused=false;
 const mat=(color,roughness=.42,metalness=.02,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
 function baseScene(el,bg=0x08150f){
- const scene=new THREE.Scene();scene.background=new THREE.Color(bg);scene.fog=new THREE.FogExp2(bg,.035);
+ const scene=new THREE.Scene();scene.background=new THREE.Color(bg);scene.fog=new THREE.FogExp2(bg,.012);
  const camera=new THREE.PerspectiveCamera(36,el.clientWidth/el.clientHeight,.1,100);camera.position.set(0,2.4,8);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(el.clientWidth,el.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;el.prepend(renderer.domElement);
  const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=3;controls.maxDistance=14;controls.autoRotate=true;controls.autoRotateSpeed=.42;
@@ -91,7 +91,7 @@ function baseScene(el,bg=0x08150f){
 function sphere(parent,r,color,pos,opts={}){const m=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),mat(color,opts.roughness??.25,opts.metalness??.05,opts.material||{}));m.position.set(...pos);parent.add(m);return m}
 function tube(parent,points,r,color,opacity=1){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(32,points.length*8),r,8,false),new THREE.MeshStandardMaterial({color,roughness:.36,transparent:opacity<1,opacity,emissive:color,emissiveIntensity:.08}));parent.add(mesh);return mesh}
 function leafShape(){
- const s=new THREE.Shape();s.moveTo(0,0);s.bezierCurveTo(-.8,1.3,-3.9,2.1,-4.1,.2);s.bezierCurveTo(-4.3,-1.35,-1.3,-2.1,0,-.25);s.bezierCurveTo(1.6,-2.05,4.2,-1.3,4.1,.25);s.bezierCurveTo(3.9,2.1,.8,1.3,0,0);
+ const s=new THREE.Shape();s.moveTo(0,-2.25);s.bezierCurveTo(-.85,-1.75,-2.35,-.25,-2.15,1.05);s.bezierCurveTo(-1.95,2.18,-.62,2.55,0,2.62);s.bezierCurveTo(.62,2.55,1.95,2.18,2.15,1.05);s.bezierCurveTo(2.35,-.25,.85,-1.75,0,-2.25);
  return s;
 }
 function createLeaf(api){
@@ -101,12 +101,11 @@ function createLeaf(api){
  // subtle thickness
  const back=new THREE.Mesh(new THREE.ShapeGeometry(shape,64),mat(0x1e663b,.6));back.rotation.x=-.25;back.position.set(0,.17,-.045);group.add(back);
  // central midrib and branching venation
- tube(group,[[0,.27,.03],[0,.3,.04],[0,.36,.04],[0,.42,.04]],.055,0xb4d68b);
+ tube(group,[[0,-2.12,.08],[0,-1.25,.09],[0,-.35,.09],[0,.65,.09],[0,1.55,.09],[0,2.45,.08]],.035,0xc4e49a);
  for(let side of [-1,1]){
-  for(let i=0;i<8;i++){const y=-1.42+i*.39;const x=side*(.35+i*.035);const endx=side*(1.15+Math.sin(i*.45)*.38);const endy=y+.42; tube(group,[[x,.255,.06],[side*.48,.27,.05],[endx*.73,.28,.045],[endx,.25,0]],.012,0xa9d28a,.85);}
+  for(let i=0;i<7;i++){const y=-1.55+i*.57;const endx=side*(.75+Math.sin(i*.42)*.65);const endy=y+.42; tube(group,[[0,.29,y],[side*.38,.29,y+.12],[side*.72,.285,endy],[endx,.26,endy+.12]],.014,0xc0df91,.9);}
  }
- // leaf surface fine speckle / glints
- for(let i=0;i<120;i++){const x=(Math.random()-.5)*6.7,y=(Math.random()-.5)*2.7;if(Math.abs(x)<.1)continue;const d=1-Math.abs(x)/4.2;if(Math.abs(y)<d*1.6){const p=sphere(group,.012,0xc5e99b,[x,.285+Math.random()*.006,y]);p.material.emissive.setHex(0x274b16);}}
+ // Surface volontairement épurée : les nervures restent lisibles.
  // stem
  tube(group,[[0,-.2,0],[0,-.8,.02],[0,-1.55,.08],[0,-2.4,.15]],.11,0x729c4f);
  // rootlets below
@@ -114,10 +113,10 @@ function createLeaf(api){
  group.rotation.x=-.12;
  // particle routes: water up along petiole, CO2 toward leaf, oxygen outward, photons descending
  const paths=[
-  {pts:[[0,-3,.3],[0,-2,-.1],[0,-1,0],[0,0,.2],[0,.7,.2]],color:0x55c7ff,count:12,speed:.16},
-  {pts:[[5,1.2,.2],[3.8,.9,.4],[2.5,.7,.4],[1.2,.45,.4]],color:0xb69cff,count:10,speed:.12},
-  {pts:[[.4,.35,.5],[1.5,.7,.5],[3,1.1,.4],[4.8,1.7,.3]],color:0xff927f,count:10,speed:.13},
-  {pts:[[-3.4,4,1],[-2.2,2.6,.7],[-1.2,1.2,.5],[-.3,.4,.4]],color:0xffd16c,count:14,speed:.18}
+  {pts:[[0,-3,.3],[0,-2,-.1],[0,-1,0],[0,0,.2],[0,.7,.2]],color:0x55c7ff,count:6,speed:.10},
+  {pts:[[5,1.2,.2],[3.8,.9,.4],[2.5,.7,.4],[1.2,.45,.4]],color:0xb69cff,count:5,speed:.08},
+  {pts:[[.4,.35,.5],[1.5,.7,.5],[3,1.1,.4],[4.8,1.7,.3]],color:0xff927f,count:5,speed:.08},
+  {pts:[[-3.4,4,1],[-2.2,2.6,.7],[-1.2,1.2,.5],[-.3,.4,.4]],color:0xffd16c,count:6,speed:.10}
  ];
  paths.forEach((p,j)=>{const curve=new THREE.CatmullRomCurve3(p.pts.map(v=>new THREE.Vector3(...v)));for(let i=0;i<p.count;i++){const m=sphere(scene,.045,p.color,[0,0,0],{roughness:.2,material:{emissive:p.color,emissiveIntensity:1.6}});const halo=new THREE.Mesh(new THREE.SphereGeometry(.09,12,8),new THREE.MeshBasicMaterial({color:p.color,transparent:true,opacity:.13}));m.add(halo);movers.push({mesh:m,curve,t:i/p.count,speed:p.speed,phase:j});}});
  // labels as floating marker pins using tiny spheres (text labels in overlay remain)
@@ -149,9 +148,9 @@ function createCut(api){
  // animated gas particles drift through air spaces
  const co2path=new THREE.CatmullRomCurve3([new THREE.Vector3(4,1.6,1.6),new THREE.Vector3(2.8,.2,1.2),new THREE.Vector3(1,.1,.7),new THREE.Vector3(-1,.35,.4)]);
  const o2path=new THREE.CatmullRomCurve3([new THREE.Vector3(-1,.25,.5),new THREE.Vector3(1,1,1),new THREE.Vector3(3,2,1.4),new THREE.Vector3(4.5,2.6,1.7)]);
- [[co2path,0xb69cff,12,.14],[o2path,0xff927f,12,.12]].forEach(([curve,color,count,speed])=>{for(let i=0;i<count;i++){const m=sphere(scene,.055,color,[0,0,0],{material:{emissive:color,emissiveIntensity:1}});movers.push({mesh:m,curve,t:i/count,speed});}});
+ [[co2path,0xb69cff,6,.09],[o2path,0xff927f,6,.08]].forEach(([curve,color,count,speed])=>{for(let i=0;i<count;i++){const m=sphere(scene,.055,color,[0,0,0],{material:{emissive:color,emissiveIntensity:1}});movers.push({mesh:m,curve,t:i/count,speed});}});
  // water through xylem upward and sugar down phloem
- for(let i=0;i<9;i++){const w=sphere(scene,.06,0x55c7ff,[.1,-1.2,.3],{material:{emissive:0x1675bb,emissiveIntensity:1}});movers.push({mesh:w,vertical:true,base:[.1,-1.35,.35],range:2.5,t:i/9,speed:.3});}
+ for(let i=0;i<5;i++){const w=sphere(scene,.06,0x55c7ff,[.1,-1.2,.3],{material:{emissive:0x1675bb,emissiveIntensity:1}});movers.push({mesh:w,vertical:true,base:[.1,-1.35,.35],range:2.5,t:i/9,speed:.3});}
  // callout rings
  root.scale.set(1,1,1);api.controls.target.set(0,0,0);api.camera.position.set(0,1.4,8.8);
  api.update=(dt,t)=>{root.rotation.y=Math.sin(t*.2)*.08;};
@@ -164,7 +163,7 @@ function createChloro(api){
  // double envelope rims
  for(let z of [-.35,.35]){const ring=new THREE.Mesh(new THREE.TorusGeometry(2.05,.045,12,100),mat(0x9ce1a1,.3));ring.scale.set(1.65,.83,1);ring.position.z=z;organ.add(ring)}
  // stroma particles as tiny protein-like granules
- for(let i=0;i<150;i++){const x=(Math.random()-.5)*5.5,y=(Math.random()-.5)*2.2,z=(Math.random()-.5)*.75;if((x/3.5)**2+(y/1.7)**2<.82)sphere(organ,.018+Math.random()*.018,0xc1e8a4,[x,y,z]);}
+ for(let i=0;i<65;i++){const x=(Math.random()-.5)*5.5,y=(Math.random()-.5)*2.2,z=(Math.random()-.5)*.75;if((x/3.5)**2+(y/1.7)**2<.82)sphere(organ,.018+Math.random()*.018,0xc1e8a4,[x,y,z]);}
  // thylakoid stacks - flattened discs, stacked pancakes and connecting lamellae
  const discMat=mat(0x2c8e70,.32,.04,{emissive:0x0a3426,emissiveIntensity:.4});
  for(let gx=-1;gx<=1;gx++)for(let gy=-1;gy<=1;gy++){const x=gx*1.05,y=gy*.52;const stack=new THREE.Group();stack.position.set(x,y,.05);organ.add(stack);
@@ -178,11 +177,11 @@ function createChloro(api){
  for(let i=0;i<12;i++){const p=sphere(organ,.045,0xffd16c,[(Math.random()-.5)*3.2,(Math.random()-.5)*1.2,.48],{material:{emissive:0xffb52e,emissiveIntensity:2}});p.userData.phase=Math.random()*6;}
  // streams entering / leaving
  const routes=[
-  {pts:[[-4,2,1],[-2.5,1.2,.8],[-1.2,.6,.55],[0,.2,.4]],c:0xffd16c,n:13,s:.18},
-  {pts:[[4,-1.5,1],[2.7,-.9,.8],[1.5,-.5,.6],[.6,-.2,.5]],c:0xb69cff,n:12,s:.13},
-  {pts:[[-.2,.1,.6],[1.1,.8,.8],[2.6,1.35,1],[4,2,1.2]],c:0xff927f,n:12,s:.15},
-  {pts:[[0,-2.8,1],[0,-1.7,.8],[-.1,-.8,.6],[-.3,-.1,.45]],c:0x55c7ff,n:12,s:.15},
-  {pts:[[.5,-.2,.4],[1.4,-1,.6],[2.5,-1.7,.8],[4,-2.2,1]],c:0xf4c86b,n:10,s:.11}
+  {pts:[[-4,2,1],[-2.5,1.2,.8],[-1.2,.6,.55],[0,.2,.4]],c:0xffd16c,n:6,s:.10},
+  {pts:[[4,-1.5,1],[2.7,-.9,.8],[1.5,-.5,.6],[.6,-.2,.5]],c:0xb69cff,n:5,s:.08},
+  {pts:[[-.2,.1,.6],[1.1,.8,.8],[2.6,1.35,1],[4,2,1.2]],c:0xff927f,n:5,s:.09},
+  {pts:[[0,-2.8,1],[0,-1.7,.8],[-.1,-.8,.6],[-.3,-.1,.45]],c:0x55c7ff,n:5,s:.09},
+  {pts:[[.5,-.2,.4],[1.4,-1,.6],[2.5,-1.7,.8],[4,-2.2,1]],c:0xf4c86b,n:5,s:.07}
  ];
  routes.forEach(r=>{const curve=new THREE.CatmullRomCurve3(r.pts.map(v=>new THREE.Vector3(...v)));for(let i=0;i<r.n;i++){const m=sphere(scene,.052,r.c,[0,0,0],{material:{emissive:r.c,emissiveIntensity:1.6}});movers.push({mesh:m,curve,t:i/r.n,speed:r.s});}});
  // labels are DOM overlay to avoid blurry 3d text
