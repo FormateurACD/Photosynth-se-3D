@@ -79,7 +79,7 @@ main{padding-bottom:48px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
-const worlds={};let paused=false;let chloroplastMechanism=null;
+const worlds={};let paused=false;let chloroplastMechanism=null;let leafFlowControl=null;
 const std=(color,roughness=.55,extra={})=>new THREE.MeshStandardMaterial({color,roughness,...extra});
 const phys=(color,roughness=.4,extra={})=>new THREE.MeshPhysicalMaterial({color,roughness,clearcoat:.22,clearcoatRoughness:.35,...extra});
 function world(id){
@@ -132,12 +132,22 @@ function makeLeaf(w){
  // Petiole and a short stem.
  tube(group,[[0,-2.5,.02],[0,-2.9,.05],[0,-3.35,.1],[0,-3.7,.12]],.12,std(0x66834a,.72),42);
  tube(group,[[0,-3.65,.12],[0,-4.05,.12],[.08,-4.4,.1]],.085,std(0x526d3e,.75),32);
- // Discrete stomatal complexes on the abaxial side, shown as small guard-cell pairs.
+ // Stomates stylisés sur la face abaxiale : deux cellules de garde vertes et un ostiole central.
  const guard=phys(0x58b9a2,.58),pore=std(0x172b1b,.9);
  for(let i=0;i<24;i++){const t=.15+Math.random()*.7,u=(Math.random()-.5)*1.45,wid=widthAt(t);const x=u*wid,y=(t-.5)*5.2,z=zAt(t,u)+.025;
   const g=new THREE.Group();g.position.set(x,y,z);g.rotation.z=(Math.random()-.5)*.8;group.add(g);
   ball(g,[-.025,0,.008],[.022,.052,.018],guard,16);ball(g,[.025,0,.008],[.022,.052,.018],guard,16);ball(g,[0,0,.022],[.012,.045,.009],pore,12);
  }
+ // Deux trajets pédagogiques animés directement sur la feuille.
+ const flowGroups={water:new THREE.Group(),co2:new THREE.Group()};
+ group.add(flowGroups.water,flowGroups.co2);
+ const waterPts=[[0,-3.45,.22],[0,-2.8,.28],[0,-1.9,.3],[0,-.8,.31],[0,.25,.32],[0,1.35,.3]];
+ const co2Pts=[[-1.45,-1.5,.34],[-1.35,-1.15,.38],[-.95,-.75,.4],[-.45,-.4,.42],[.05,-.05,.43]];
+ const addMovingPath=(parent,pts,color,count)=>{const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));tube(parent,pts,.025,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.95}),64);const beads=[];for(let i=0;i<count;i++){const bead=mesh(parent,new THREE.SphereGeometry(.075,16,12),new THREE.MeshBasicMaterial({color,emissive:color,emissiveIntensity:.45}),[0,0,0]);beads.push({bead,t:i/count,curve});}return beads};
+ const leafMovers=[...addMovingPath(flowGroups.water,waterPts,0x32b9ff,4),...addMovingPath(flowGroups.co2,co2Pts,0xffa52f,4)];
+ flowGroups.co2.visible=false;
+ w.updateFns.push(dt=>leafMovers.forEach(m=>{m.t=(m.t+dt*.22)%1;m.bead.position.copy(m.curve.getPoint(m.t));}));
+ leafFlowControl={show:(which)=>{flowGroups.water.visible=which!=='co2';flowGroups.co2.visible=which!=='water';}};
  group.rotation.x=-.1;group.position.y=.2;w.controls.target.set(0,-.1,0);w.camera.position.set(0,.8,8.2);
 }
 function makeAnatomy(w){
@@ -167,11 +177,7 @@ function makeAnatomy(w){
  const stoma=new THREE.Group();stoma.position.set(-2.45,-1.42,.83);stoma.rotation.z=.12;root.add(stoma);
  tagStructure(ball(stoma,[-.18,0,0],[.18,.34,.12],phys(0x58b9a2,.48),28),'stomata');tagStructure(ball(stoma,[.18,0,0],[.18,.34,.12],phys(0x4e8d55,.48),28),'stomata');
  tagStructure(ball(stoma,[0,0,.08],[.07,.23,.04],std(0x101a12,.8),20),'stomata');
- // Trajets visibles sur le modèle : eau dans les nervures, CO2 depuis un stomate vers le mésophylle.
- tube(root,[[0,-3.35,.42],[0,-2.55,.39],[0,-1.55,.34],[0,-.55,.31],[0,.5,.29],[0,1.35,.28]],.045,std(0x54b7e8,.3),64);
- tube(root,[[-2.25,-1.35,.55],[-1.85,-1.05,.51],[-1.15,-.7,.47],[-.35,-.3,.44],[.35,.15,.4]],.04,std(0xb78bdb,.3),48);
- const waterMark=ball(root,[0,-2.9,.48],[.09,.09,.09],std(0x54b7e8,.25),16);waterMark.userData.flow="water";
- const co2Mark=ball(root,[-2.2,-1.3,.6],[.09,.09,.09],std(0xb78bdb,.25),16);co2Mark.userData.flow="co2";
+ // Les trajets de l'eau et du CO₂ sont expliqués sous la coupe ; aucune barre ne masque les tissus.
  // Cuticle sheen on outer surface.
  const cuticle=mesh(root,new THREE.BoxGeometry(7.5,.035,2.1),phys(0xc0c98e,.3,{transparent:true,opacity:.28}),[0,1.59,0]);cuticle.scale.z=.75;tagStructure(cuticle,'epidermis');
  // Sélection directe des tissus par toucher/clic sur le modèle 3D.
@@ -324,7 +330,7 @@ document.getElementById('mechanism-next').addEventListener('click',()=>{const n=
 document.querySelectorAll(".molecule-pick").forEach(b=>b.addEventListener("click",()=>chloroplastMechanism?.chooseMolecule(b.dataset.molecule)));
 document.getElementById("molecule-reset").addEventListener("click",()=>chloroplastMechanism?.resetMolecules());
 const leafFlows={water:"L'eau absorbée par les racines monte dans le xylème du pétiole et des nervures, puis rejoint les parois du mésophylle. Elle peut s'évaporer dans les lacunes et sortir sous forme de vapeur par les stomates.",co2:"Le CO₂ de l'air entre par les stomates, diffuse dans les lacunes du mésophylle, se dissout dans les films d'eau des parois puis rejoint les cellules et les chloroplastes.",all:"L'eau circule principalement dans le xylème ; le CO₂ diffuse depuis l'air par les stomates vers les espaces intercellulaires puis les cellules du mésophylle."};
-document.querySelectorAll(".flow-choice").forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.leafFlow;document.querySelectorAll(".flow-choice").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("leaf-flow-text").textContent=leafFlows[f];}));
+document.querySelectorAll(".flow-choice").forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.leafFlow;document.querySelectorAll(".flow-choice").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("leaf-flow-text").textContent=leafFlows[f];leafFlowControl?.show(f);}));
 const anatomyInfo={xylem:["Xylème","Conduit la sève brute : l'eau et les ions minéraux absorbés par les racines montent dans les vaisseaux jusqu'aux nervures et aux tissus de la feuille."],phloem:["Phloème","Transporte la sève élaborée, riche en composés organiques, depuis les organes sources vers les organes consommateurs ou de réserve."],palisade:["Parenchyme palissadique","Tissu situé sous l'épiderme supérieur, riche en chloroplastes. Il reçoit une grande partie de la lumière et constitue un site majeur de la photosynthèse."],spongy:["Parenchyme lacuneux","Tissu aux cellules irrégulières séparées par des espaces intercellulaires. Il facilite la diffusion du CO₂, de l'O₂ et de la vapeur d'eau."],air:["Lacunes d'air","Espaces intercellulaires connectés aux chambres sous-stomatiques. Les gaz y diffusent entre les stomates et les surfaces des cellules."],epidermis:["Épidermes","Tissus de revêtement qui protègent la feuille. L'épiderme porte notamment la cuticule et les stomates qui régulent les échanges."],stomata:["Stomate","Pore réglé par deux cellules de garde. Le CO₂ entre dans la feuille par l'ostiole ; l'O₂ et la vapeur d'eau peuvent en ressortir."]};
 const anatomyFlows={water:"Eau : racines → xylème du pétiole et des nervures → parois humides du mésophylle → évaporation dans les lacunes → sortie possible par les stomates.",co2:"CO₂ : air extérieur → ostiole du stomate → chambre sous-stomatique → lacunes du parenchyme lacuneux → dissolution dans les films d'eau → cellules du mésophylle → chloroplastes.",both:"Eau : xylème → parois du mésophylle → lacunes → stomates. CO₂ : air → stomates → lacunes → parois humides → cellules du mésophylle → chloroplastes."};
 function selectAnatomyStructure(key){const d=anatomyInfo[key];if(!d)return;document.querySelectorAll(".anatomy-pick").forEach(x=>x.classList.toggle("active",x.dataset.anatomy===key));document.getElementById("anatomy-title").textContent=d[0];document.getElementById("anatomy-text").textContent=d[1];}
