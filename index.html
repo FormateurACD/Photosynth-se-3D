@@ -66,7 +66,7 @@ main{padding-bottom:48px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 
   <button class="mechanism-step" data-step="3"><b>04</b><span>Fabrication des sucres<br>(cycle de Calvin)</span></button>
  </div>
  <div class="mechanism-explain" aria-live="polite"><div class="mechanism-symbol" id="mechanism-symbol">H₂O</div><div><strong id="mechanism-title">1. L'eau arrive au photosystème II</strong><p id="mechanism-text">Une molécule d'eau est oxydée au niveau du photosystème II. Elle fournit des électrons, libère des protons dans le lumen et permet la formation de dioxygène.</p></div></div>
- <div class="mechanism-nav"><button class="tool" id="mechanism-prev" disabled>← Précédent</button><button class="tool" id="mechanism-next">Étape suivante →</button></div><div class="molecule-filter"><strong>Choisir les molécules à suivre</strong><div class="molecule-picks"><button class="tool molecule-pick active" data-molecule="all">Toutes</button><button class="tool molecule-pick" data-molecule="H₂O">H₂O</button><button class="tool molecule-pick" data-molecule="O₂">O₂</button><button class="tool molecule-pick" data-molecule="H⁺">H⁺</button><button class="tool molecule-pick" data-molecule="e⁻">e⁻</button><button class="tool molecule-pick" data-molecule="ATP">ATP</button><button class="tool molecule-pick" data-molecule="NADPH">NADPH</button><button class="tool molecule-pick" data-molecule="CO₂">CO₂</button><button class="tool molecule-pick" data-molecule="G3P">G3P</button></div><div class="molecule-speed"><label for="molecule-speed">Vitesse des molécules</label><input id="molecule-speed" type="range" min="0.1" max="1" step="0.05" value="0.35"><span id="molecule-speed-value">Lente</span></div><button class="tool" id="molecule-reset">↺ Tout réinitialiser — toutes les molécules</button><p id="molecule-filter-text">Toutes les molécules de l'étape sont visibles.</p></div>
+ <div class="mechanism-nav"><button class="tool" id="mechanism-prev" disabled>← Précédent</button><button class="tool" id="mechanism-next">Étape suivante →</button></div><div class="molecule-filter"><strong>Choisir les molécules à suivre</strong><div class="molecule-picks"><button class="tool molecule-pick active" data-molecule="all">Toutes</button><button class="tool molecule-pick" data-molecule="H₂O">H₂O</button><button class="tool molecule-pick" data-molecule="O₂">O₂</button><button class="tool molecule-pick" data-molecule="H⁺">H⁺</button><button class="tool molecule-pick" data-molecule="e⁻">e⁻</button><button class="tool molecule-pick" data-molecule="ATP">ATP</button><button class="tool molecule-pick" data-molecule="NADPH">NADPH</button><button class="tool molecule-pick" data-molecule="CO₂">CO₂</button><button class="tool molecule-pick" data-molecule="G3P">G3P</button></div><div class="molecule-speed"><label for="molecule-speed">Vitesse des molécules</label><input id="molecule-speed" type="range" min="0.05" max="1.5" step="0.05" value="0.35"><span id="molecule-speed-value">Lente</span></div><button class="tool" id="molecule-reset">↺ Tout réinitialiser — toutes les molécules</button><p id="molecule-filter-text">Toutes les molécules de l'étape sont visibles.</p></div>
 </div>
 <div class="info"><div><h3>Deux compartiments fonctionnels</h3><p>Les réactions photochimiques se déroulent dans la membrane des thylakoïdes : les photosystèmes, la chaîne de transport d'électrons et l'ATP-synthase y participent. Le lumen accumule des protons. Dans le stroma, le cycle de Calvin utilise l'ATP et le NADPH pour incorporer le CO₂ dans des molécules organiques.</p></div><div class="fact"><small>Organisation fonctionnelle</small><strong>Membrane thylakoïdienne : conversion énergétique<br>Stroma : fixation du carbone</strong><span>Le dioxygène libéré provient de l'oxydation de l'eau au niveau du photosystème II.</span></div></div>
   <div class="process"><h3>Relier les réactions à leur compartiment</h3><p>Cette vue distingue les membranes où l'énergie lumineuse est convertie et la matrice où le carbone est assimilé.</p><div class="steps"><div class="step light"><small>MEMBRANE DES THYLAKOÏDES</small><strong>Réactions photochimiques</strong><span>Photosystèmes II et I, chaîne de transport d'électrons et ATP-synthase. L'eau est oxydée et du dioxygène est libéré.</span></div><div class="step water"><small>LUMEN THYLAKOÏDIEN</small><strong>Gradient de protons</strong><span>Les protons s'accumulent dans le lumen. Leur retour vers le stroma à travers l'ATP-synthase permet la synthèse d'ATP.</span></div><div class="step sugar"><small>STROMA</small><strong>Assimilation du carbone</strong><span>Le cycle de Calvin utilise le CO₂, l'ATP et le NADPH pour former des trioses phosphates, ensuite utilisés pour fabriquer des glucides.</span></div></div><div class="equation"><b>Bilan simplifié</b> : énergie lumineuse → ATP + NADPH → réduction du carbone du CO₂ en matière organique.</div></div>
@@ -79,7 +79,7 @@ main{padding-bottom:48px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
-const worlds={};let paused=false;let chloroplastMechanism=null;let leafFlowControl=null;let anatomyFlowControl=null;let moleculeSpeed=0.35;
+const worlds={};let paused=false;let chloroplastMechanism=null;let leafFlowControl=null;let anatomyFlowControl=null;let anatomyHighlight=()=>{};let moleculeSpeed=0.35;
 const std=(color,roughness=.55,extra={})=>new THREE.MeshStandardMaterial({color,roughness,...extra});
 const phys=(color,roughness=.4,extra={})=>new THREE.MeshPhysicalMaterial({color,roughness,clearcoat:.22,clearcoatRoughness:.35,...extra});
 function world(id){
@@ -139,21 +139,26 @@ function makeLeaf(w){
   ball(g,[-.025,0,.008],[.022,.052,.018],guard,16);ball(g,[.025,0,.008],[.022,.052,.018],guard,16);ball(g,[0,0,.022],[.012,.045,.009],pore,12);
  }
  // Deux trajets pédagogiques animés directement sur la feuille.
- const flowGroups={water:new THREE.Group(),co2:new THREE.Group()};
- group.add(flowGroups.water,flowGroups.co2);
- const waterPts=[[0,-3.45,.22],[0,-2.8,.28],[0,-1.9,.3],[0,-.8,.31],[0,.25,.32],[0,1.35,.3]];
- const co2Pts=[[-1.45,-1.5,.34],[-1.35,-1.15,.38],[-.95,-.75,.4],[-.45,-.4,.42],[.05,-.05,.43]];
- const addMovingPath=(parent,pts,color,count)=>{const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));tube(parent,pts,.025,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.95}),64);const beads=[];for(let i=0;i<count;i++){const bead=mesh(parent,new THREE.SphereGeometry(.075,16,12),new THREE.MeshBasicMaterial({color,emissive:color,emissiveIntensity:.45}),[0,0,0]);beads.push({bead,t:i/count,curve});}return beads};
- const leafMovers=[...addMovingPath(flowGroups.water,waterPts,0x32b9ff,1),...addMovingPath(flowGroups.co2,co2Pts,0xffa52f,1)];
+ const flowGroups={water:new THREE.Group(),co2:new THREE.Group(),stomata:new THREE.Group()};
+ group.add(flowGroups.water,flowGroups.co2,flowGroups.stomata);
+ // Un stomate repère, agrandi et placé sur le limbe : l'entrée du CO2 est explicitement visible.
+ const featuredStoma=new THREE.Group();featuredStoma.position.set(-1.28,-1.55,.47);featuredStoma.rotation.z=-.25;group.add(featuredStoma);
+ const guardMat=phys(0x54b99b,.45),poreMat=std(0x07150e,.9);
+ ball(featuredStoma,[-.09,0,0],[.12,.22,.07],guardMat,24);ball(featuredStoma,[.09,0,0],[.12,.22,.07],guardMat,24);
+ ball(featuredStoma,[0,0,.045],[.045,.16,.025],poreMat,20);
+ const addMovingPath=(parent,pts,color)=>{const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));tube(parent,pts,.018,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.9}),72);return curve};
+ const waterPts=[[0,-3.65,.18],[0,-3.15,.22],[0,-2.5,.25],[0,-1.55,.28],[0,-.55,.3],[0,.45,.28],[.35,.95,.25]];
+ const co2Pts=[[-2.15,-1.55,.7],[-1.75,-1.55,.65],[-1.42,-1.55,.59],[-1.15,-1.28,.48],[-.82,-.95,.43],[-.38,-.55,.4],[.05,-.05,.39]];
+ const vaporPts=[[-1.28,-1.55,.52],[-1.42,-1.9,.65],[-1.62,-2.2,.82]];
+ const waterCurve=addMovingPath(flowGroups.water,waterPts,0x26baff),co2Curve=addMovingPath(flowGroups.co2,co2Pts,0xffa52f),vaporCurve=addMovingPath(flowGroups.stomata,vaporPts,0x9edcf5);
  const makeTriatomic=(parent,kind)=>{const g=new THREE.Group();parent.add(g);const atom=(p,r,color)=>mesh(g,new THREE.SphereGeometry(r,20,16),new THREE.MeshStandardMaterial({color,roughness:.3}),p);if(kind==='H₂O'){atom([0,0,0],.115,0xe34b45);atom([-.15,.1,0],.07,0xf5f7fb);atom([.15,.1,0],.07,0xf5f7fb);}else{atom([0,0,0],.075,0x30343a);atom([-.17,0,0],.09,0xe34b45);atom([.17,0,0],.09,0xe34b45);}return g;};
- const waterMolecule=makeTriatomic(flowGroups.water,'H₂O'),co2Molecule=makeTriatomic(flowGroups.co2,'CO₂');
- const leafCurves={water:new THREE.CatmullRomCurve3(waterPts.map(p=>new THREE.Vector3(...p))),co2:new THREE.CatmullRomCurve3(co2Pts.map(p=>new THREE.Vector3(...p)))};
+ const waterMolecule=makeTriatomic(flowGroups.water,'H₂O'),co2Molecule=makeTriatomic(flowGroups.co2,'CO₂'),vaporMolecule=makeTriatomic(flowGroups.stomata,'H₂O');
+ const label=(txt,pos,color)=>{const canvas=document.createElement('canvas');canvas.width=512;canvas.height=100;const ctx=canvas.getContext('2d');ctx.fillStyle='rgba(5,15,9,.9)';ctx.fillRect(0,0,512,100);ctx.fillStyle=color;ctx.font='bold 34px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,256,52);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(canvas),depthTest:false}));sp.position.set(...pos);sp.scale.set(1.65,.32,1);group.add(sp);return sp;};
+ label('EAU : XYLEME → LIMBE',[.8,-2.65,.65],'#55caff');label('CO₂ : AIR → STOMATE → LIMBE',[-.7,-.85,.85],'#ffb34e');label('STOMATE : PORTE D’ENTRÉE DU CO₂',[-1.4,-2.0,.95],'#b8e9d8');
  let leafT=0;
- w.updateFns.push(dt=>{leafT=(leafT+dt*moleculeSpeed*.12)%1;waterMolecule.position.copy(leafCurves.water.getPoint(leafT));co2Molecule.position.copy(leafCurves.co2.getPoint(leafT));});
- flowGroups.co2.visible=false;
- w.updateFns.push(dt=>leafMovers.forEach(m=>{m.t=(m.t+dt*moleculeSpeed*.12)%1;m.bead.position.copy(m.curve.getPoint(m.t));}));
- leafFlowControl={show:(which)=>{flowGroups.water.visible=which!=='co2';flowGroups.co2.visible=which!=='water';}};
- group.rotation.x=-.1;group.position.y=.2;w.controls.target.set(0,-.1,0);w.camera.position.set(0,.8,8.2);
+ w.updateFns.push(dt=>{leafT=(leafT+dt*moleculeSpeed*.10)%1;waterMolecule.position.copy(waterCurve.getPoint(leafT));co2Molecule.position.copy(co2Curve.getPoint(leafT));vaporMolecule.position.copy(vaporCurve.getPoint(leafT));});
+ flowGroups.co2.visible=false;flowGroups.stomata.visible=false;
+ leafFlowControl={show:(which)=>{flowGroups.water.visible=which!=='co2';flowGroups.co2.visible=which!=='water';flowGroups.stomata.visible=which==='all'||which==='water';}}; group.rotation.x=-.1;group.position.y=.2;w.controls.target.set(0,-.1,0);w.camera.position.set(0,.8,8.2);
 }
 function makeAnatomy(w){
  const root=new THREE.Group();w.scene.add(root);
@@ -182,19 +187,18 @@ function makeAnatomy(w){
  const stoma=new THREE.Group();stoma.position.set(-2.45,-1.42,.83);stoma.rotation.z=.12;root.add(stoma);
  tagStructure(ball(stoma,[-.18,0,0],[.18,.34,.12],phys(0x58b9a2,.48),28),'stomata');tagStructure(ball(stoma,[.18,0,0],[.18,.34,.12],phys(0x4e8d55,.48),28),'stomata');
  tagStructure(ball(stoma,[0,0,.08],[.07,.23,.04],std(0x101a12,.8),20),'stomata');
- // Les trajets animés sont superposés à la coupe uniquement lorsqu'on les sélectionne.
- const anatomyFlowGroups={water:new THREE.Group(),co2:new THREE.Group()};
- root.add(anatomyFlowGroups.water,anatomyFlowGroups.co2);
- const addAnatomyFlow=(parent,pts,color)=>{const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));tube(parent,pts,.035,new THREE.MeshBasicMaterial({color}),56);const beads=[];for(let i=0;i<4;i++){const bead=mesh(parent,new THREE.SphereGeometry(.085,16,12),new THREE.MeshBasicMaterial({color,emissive:color,emissiveIntensity:.35}),[0,0,0]);beads.push({bead,t:i/4,curve});}return beads};
- const anatomyWaterPts=[[.1,-.38,.68],[.1,-.05,.68],[.1,.42,.68],[.1,.82,.68],[.1,1.15,.68]],anatomyCo2Pts=[[-2.45,-1.42,.98],[-2.1,-1.12,.98],[-1.45,-.82,.98],[-.7,-.52,.98],[.05,-.28,.98]];
- const anatomyMovers=[...addAnatomyFlow(anatomyFlowGroups.water,anatomyWaterPts,0x32b9ff),...addAnatomyFlow(anatomyFlowGroups.co2,anatomyCo2Pts,0xffa52f)];
- const makeAnatomyMolecule=(parent,kind)=>{const g=new THREE.Group();parent.add(g);const atom=(p,r,color)=>mesh(g,new THREE.SphereGeometry(r,20,16),new THREE.MeshStandardMaterial({color,roughness:.3}),p);if(kind==='H₂O'){atom([0,0,0],.115,0xe34b45);atom([-.15,.1,0],.07,0xf5f7fb);atom([.15,.1,0],.07,0xf5f7fb);}else{atom([0,0,0],.075,0x30343a);atom([-.17,0,0],.09,0xe34b45);atom([.17,0,0],.09,0xe34b45);}return g;};
- const anatomyWater=makeAnatomyMolecule(anatomyFlowGroups.water,'H₂O'),anatomyCo2=makeAnatomyMolecule(anatomyFlowGroups.co2,'CO₂');
- const anatomyCurves={water:new THREE.CatmullRomCurve3(anatomyWaterPts.map(p=>new THREE.Vector3(...p))),co2:new THREE.CatmullRomCurve3(anatomyCo2Pts.map(p=>new THREE.Vector3(...p)))};
- let anatomyT=0;
+ // Flux clairement ancrés aux structures anatomiques : eau dans le xylème ; CO2 depuis le stomate vers les lacunes.
+ const anatomyFlowGroups={water:new THREE.Group(),co2:new THREE.Group()};root.add(anatomyFlowGroups.water,anatomyFlowGroups.co2);
+ const path=(parent,pts,color)=>{const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));tube(parent,pts,.022,new THREE.MeshBasicMaterial({color}),64);return curve;};
+ const aWater=path(anatomyFlowGroups.water,[[.1,-.38,.68],[.1,-.1,.68],[.1,.25,.68],[.1,.62,.68],[.1,1.05,.68],[.1,1.35,.68]],0x26baff);
+ const aCo2=path(anatomyFlowGroups.co2,[[-2.45,-1.42,1.08],[-2.45,-1.18,1.02],[-2.1,-.95,.96],[-1.55,-.72,.92],[-.85,-.58,.9],[-.25,-.35,.9]],0xffa52f);
+ const molecule=(parent,kind)=>{const g=new THREE.Group();parent.add(g);const atom=(p,r,color)=>mesh(g,new THREE.SphereGeometry(r,18,14),new THREE.MeshStandardMaterial({color,roughness:.3}),p);if(kind==='H₂O'){atom([0,0,0],.12,0xe34b45);atom([-.15,.1,0],.07,0xf5f7fb);atom([.15,.1,0],.07,0xf5f7fb);}else{atom([0,0,0],.08,0x30343a);atom([-.17,0,0],.09,0xe34b45);atom([.17,0,0],.09,0xe34b45);}return g;};
+ const aWaterMol=molecule(anatomyFlowGroups.water,'H₂O'),aCo2Mol=molecule(anatomyFlowGroups.co2,'CO₂');let at=0;
  anatomyFlowGroups.water.visible=true;anatomyFlowGroups.co2.visible=false;
- w.updateFns.push(dt=>{anatomyT=(anatomyT+dt*moleculeSpeed*.12)%1;anatomyWater.position.copy(anatomyCurves.water.getPoint(anatomyT));anatomyCo2.position.copy(anatomyCurves.co2.getPoint(anatomyT));anatomyMovers.forEach(m=>{m.t=(m.t+dt*moleculeSpeed*.12)%1;m.bead.position.copy(m.curve.getPoint(m.t));});});
+ w.updateFns.push(dt=>{at=(at+dt*moleculeSpeed*.10)%1;aWaterMol.position.copy(aWater.getPoint(at));aCo2Mol.position.copy(aCo2.getPoint(at));});
  anatomyFlowControl={show:(which)=>{anatomyFlowGroups.water.visible=which!=='co2';anatomyFlowGroups.co2.visible=which!=='water';}};
+ // Mise en évidence durable de la structure sélectionnée.
+ anatomyHighlight=(key)=>{root.traverse(o=>{if(!o.isMesh||!o.userData.anatomyKey)return;if(!o.userData.baseMaterial)o.userData.baseMaterial=o.material;if(o.userData.anatomyKey===key){const m=o.userData.baseMaterial.clone();if(m.emissive){m.emissive.set(0xffc247);m.emissiveIntensity=.85;}m.transparent=true;m.opacity=Math.min(1,(m.opacity??1)*1);o.material=m;}else{o.material=o.userData.baseMaterial;}});};
  // Cuticle sheen on outer surface.
  const cuticle=mesh(root,new THREE.BoxGeometry(7.5,.035,2.1),phys(0xc0c98e,.3,{transparent:true,opacity:.28}),[0,1.59,0]);cuticle.scale.z=.75;tagStructure(cuticle,'epidermis');
  // Sélection directe des tissus par toucher/clic sur le modèle 3D.
@@ -350,11 +354,12 @@ const leafFlows={water:"L'eau absorbée par les racines monte dans le xylème du
 document.querySelectorAll(".flow-choice").forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.leafFlow;document.querySelectorAll(".flow-choice").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("leaf-flow-text").textContent=leafFlows[f];leafFlowControl?.show(f);}));
 const anatomyInfo={xylem:["Xylème","Conduit la sève brute : l'eau et les ions minéraux absorbés par les racines montent dans les vaisseaux jusqu'aux nervures et aux tissus de la feuille."],phloem:["Phloème","Transporte la sève élaborée, riche en composés organiques, depuis les organes sources vers les organes consommateurs ou de réserve."],palisade:["Parenchyme palissadique","Tissu situé sous l'épiderme supérieur, riche en chloroplastes. Il reçoit une grande partie de la lumière et constitue un site majeur de la photosynthèse."],spongy:["Parenchyme lacuneux","Tissu aux cellules irrégulières séparées par des espaces intercellulaires. Il facilite la diffusion du CO₂, de l'O₂ et de la vapeur d'eau."],air:["Lacunes d'air","Espaces intercellulaires connectés aux chambres sous-stomatiques. Les gaz y diffusent entre les stomates et les surfaces des cellules."],epidermis:["Épidermes","Tissus de revêtement qui protègent la feuille. L'épiderme porte notamment la cuticule et les stomates qui régulent les échanges."],stomata:["Stomate","Pore réglé par deux cellules de garde. Le CO₂ entre dans la feuille par l'ostiole ; l'O₂ et la vapeur d'eau peuvent en ressortir."]};
 const anatomyFlows={water:"Eau : racines → xylème du pétiole et des nervures → parois humides du mésophylle → évaporation dans les lacunes → sortie possible par les stomates.",co2:"CO₂ : air extérieur → ostiole du stomate → chambre sous-stomatique → lacunes du parenchyme lacuneux → dissolution dans les films d'eau → cellules du mésophylle → chloroplastes.",both:"Eau : xylème → parois du mésophylle → lacunes → stomates. CO₂ : air → stomates → lacunes → parois humides → cellules du mésophylle → chloroplastes."};
-function selectAnatomyStructure(key){const d=anatomyInfo[key];if(!d)return;document.querySelectorAll(".anatomy-pick").forEach(x=>x.classList.toggle("active",x.dataset.anatomy===key));document.getElementById("anatomy-title").textContent=d[0];document.getElementById("anatomy-text").textContent=d[1];}
+function selectAnatomyStructure(key){const d=anatomyInfo[key];if(!d)return;document.querySelectorAll(".anatomy-pick").forEach(x=>x.classList.toggle("active",x.dataset.anatomy===key));document.getElementById("anatomy-title").textContent=d[0];document.getElementById("anatomy-text").textContent=d[1];anatomyHighlight(key);}
 document.querySelectorAll(".anatomy-pick").forEach(b=>b.addEventListener("click",()=>selectAnatomyStructure(b.dataset.anatomy)));
 document.querySelectorAll(".anatomy-flow").forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.anatomyFlow;document.querySelectorAll(".anatomy-flow").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("anatomy-flow-text").textContent=anatomyFlows[f];anatomyFlowControl?.show(f==='both'?'all':f);}));
 
 
+document.getElementById('molecule-speed').addEventListener('input',e=>{moleculeSpeed=Number(e.target.value);document.getElementById('molecule-speed-value').textContent=moleculeSpeed<.3?'Très lente':moleculeSpeed<.55?'Lente':moleculeSpeed<.8?'Moyenne':'Rapide';});
 document.getElementById('pause').addEventListener('click',e=>{paused=!paused;e.currentTarget.textContent=paused?'▶ Reprendre':'Ⅱ Pause rotation'});
 document.getElementById('reset').addEventListener('click',()=>{const poses=[[[0,.8,8.2],[0,-.1,0]],[[0,.9,9.3],[0,0,0]],[[0,1.2,9.5],[0,0,0]]];Object.values(worlds).forEach((w,i)=>{w.camera.position.set(...poses[i][0]);w.controls.target.set(...poses[i][1]);w.controls.update()})});
 </script>
