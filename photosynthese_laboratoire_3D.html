@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photosynthèse — laboratoire 3D interactif</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#07130f;--panel:#0d211a;--line:#244638;--text:#e8f4e9;--muted:#a1b9a8;--mint:#8be0a4;--cyan:#66d5f3;--violet:#b69cff;--amber:#ffd16c;--coral:#ff927f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#193b2b 0,#091810 52%,#050d0a 100%);color:var(--text);font-family:Manrope,system-ui,sans-serif;min-height:100vh}
+header{max-width:1250px;margin:auto;padding:34px 22px 22px}.eyebrow{font:500 11px 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mint)}h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.02;letter-spacing:-.055em;margin:12px 0 12px;font-weight:800}header p{max-width:780px;color:#b5cbbb;line-height:1.65;margin:0}
+main{max-width:1250px;margin:auto;padding:0 22px 45px}
+.tabs{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 14px}.tabs button,.action{font:600 13px Manrope,sans-serif;color:#c5d9ca;background:#11271d;border:1px solid #2a4b39;border-radius:12px;padding:12px 16px;cursor:pointer;transition:.2s}.tabs button[aria-selected=true]{background:#b4f0bd;color:#092014;border-color:#b4f0bd;box-shadow:0 0 24px #8be0a433}.tabs button:hover,.action:hover{border-color:var(--mint);transform:translateY(-1px)}
+.shell{border:1px solid #234535;background:linear-gradient(145deg,#10251b,#091710);border-radius:22px;overflow:hidden;box-shadow:0 24px 80px #0008}
+.panel{display:none}.panel.active{display:block}.panelhead{padding:21px 24px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.panelhead h2{margin:5px 0 5px;font-size:clamp(1.3rem,3vw,2rem);letter-spacing:-.04em}.panelhead p{margin:0;color:var(--muted);max-width:720px;font-size:14px;line-height:1.6}.chip{white-space:nowrap;font:11px 'DM Mono',monospace;color:var(--mint);border:1px solid #39664b;border-radius:999px;padding:8px 11px}
+.viewport{height:min(64vw,620px);min-height:390px;position:relative;background:#08150f;overflow:hidden}.viewport canvas{display:block;width:100%;height:100%;outline:none}.overlay{position:absolute;inset:0;pointer-events:none;padding:17px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#06140c88,transparent 23%,transparent 72%,#06140c88)}
+.overlaytop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.readout{background:#08160fc9;border:1px solid #365543a6;border-radius:10px;padding:9px 12px;backdrop-filter:blur(8px);font:11px/1.6 'DM Mono',monospace;color:#d9ebdc}.readout strong{color:var(--mint);font-weight:500}.stage-label{font:11px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#c9e6d0;text-shadow:0 2px 8px #000}
+.legend{display:flex;gap:8px;flex-wrap:wrap}.legend span{display:inline-flex;align-items:center;gap:7px;background:#08160fc9;border:1px solid #35513f;border-radius:999px;padding:7px 10px;font-size:11px;color:#e0eee2;backdrop-filter:blur(7px)}.dot{width:8px;height:8px;border-radius:50%;box-shadow:0 0 10px currentColor}
+.info{padding:17px 22px 21px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px;border-top:1px solid #1c3929}.science h3{margin:0 0 6px;font-size:14px;color:#dff4e3}.science p{margin:0;color:#a9c1ae;font-size:13px;line-height:1.65}.equation{border:1px solid #31523d;background:#0a1a12;border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;justify-content:center}.equation small{font:10px 'DM Mono',monospace;color:var(--mint);letter-spacing:.1em;text-transform:uppercase}.equation strong{font-size:clamp(14px,2vw,18px);line-height:1.5;margin-top:5px;color:#f0f7ec}.equation span{font-size:11px;color:#9eb8a4;margin-top:4px}
+.foot{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:13px;color:#8da896;font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap}.action{padding:9px 12px;font-size:11px}.action.active{background:#234c35;color:#c8f4cf;border-color:#5a9a69}
+@media(max-width:700px){header{padding-top:26px}.viewport{height:480px;min-height:360px}.info{grid-template-columns:1fr}.panelhead{display:block}.chip{display:inline-block;margin-top:12px}.overlay{padding:11px}.readout{font-size:9px}.legend span{font-size:10px;padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">BioLab · visualisation interactive</div>
+ <h1>La photosynthèse,<br>de la feuille à la molécule.</h1>
+ <p>Trois scènes 3D complémentaires pour explorer les échanges d'une feuille, son anatomie interne et le fonctionnement d'un chloroplaste. Fais glisser la souris pour tourner autour de la scène, et utilise la molette pour zoomer.</p>
+</header>
+<main>
+ <nav class="tabs" role="tablist" aria-label="Choisir une scène 3D">
+  <button role="tab" id="tab-leaf" aria-controls="panel-leaf" aria-selected="true">01 · La feuille vivante</button>
+  <button role="tab" id="tab-cut" aria-controls="panel-cut" aria-selected="false">02 · Coupe anatomique</button>
+  <button role="tab" id="tab-chloro" aria-controls="panel-chloro" aria-selected="false">03 · Le chloroplaste</button>
+ </nav>
+ <div class="shell">
+  <section class="panel active" id="panel-leaf" role="tabpanel" aria-labelledby="tab-leaf">
+   <div class="panelhead"><div><div class="eyebrow">Échelle de l'organisme · échanges</div><h2>Une feuille en pleine activité</h2><p>Observe une feuille en volume, ses nervures ramifiées et les flux de matière. Les photons apportent l'énergie, l'eau monte depuis les racines, le CO₂ diffuse depuis l'air et l'O₂ est libéré.</p></div><span class="chip">SCÈNE 01 / 03</span></div>
+   <div class="viewport" id="view-leaf">
+    <div class="overlay"><div class="overlaytop"><div class="readout">VUE : <strong>MACRO 3D</strong><br>ANIMATION : <strong>EN COURS</strong><br>ORBIT : <strong>ACTIF</strong></div><div class="stage-label">Flux à l'échelle de la feuille</div></div><div class="legend"><span><i class="dot" style="background:#ffd16c;color:#ffd16c"></i>Photons</span><span><i class="dot" style="background:#55c7ff;color:#55c7ff"></i>H₂O</span><span><i class="dot" style="background:#b69cff;color:#b69cff"></i>CO₂</span><span><i class="dot" style="background:#ff927f;color:#ff927f"></i>O₂</span><span><i class="dot" style="background:#f4c86b;color:#f4c86b"></i>Sucres</span></div></div>
+   </div>
+   <div class="info"><div class="science"><h3>Ce que montre la scène</h3><p>La feuille capte la lumière grâce à la chlorophylle contenue dans les chloroplastes. L'eau est acheminée par le xylème. Le dioxyde de carbone entre principalement par les stomates. Les sucres formés sont exportés par le phloème vers les autres organes.</p></div><div class="equation"><small>Bilan simplifié de la photosynthèse</small><strong>6 CO₂ + 6 H₂O + lumière → C₆H₁₂O₆ + 6 O₂</strong><span>Le glucose représente ici un produit organique simplifié.</span></div></div>
+  </section>
+  <section class="panel" id="panel-cut" role="tabpanel" aria-labelledby="tab-cut">
+   <div class="panelhead"><div><div class="eyebrow">Échelle du tissu · anatomie</div><h2>Plongée dans une coupe de feuille</h2><p>Une coupe 3D révèle les tissus : épiderme, parenchyme palissadique riche en chloroplastes, parenchyme lacuneux avec ses espaces aériens, faisceau conducteur et stomates.</p></div><span class="chip">SCÈNE 02 / 03</span></div>
+   <div class="viewport" id="view-cut">
+    <div class="overlay"><div class="overlaytop"><div class="readout">COUPE : <strong>TRANSVERSALE</strong><br>ZOOM : <strong>TISSUS</strong><br>STRUCTURES : <strong>3D</strong></div><div class="stage-label">Organisation interne du limbe</div></div><div class="legend"><span><i class="dot" style="background:#9cd77e;color:#9cd77e"></i>Épiderme</span><span><i class="dot" style="background:#58b77a;color:#58b77a"></i>Palissadique</span><span><i class="dot" style="background:#b6a0db;color:#b6a0db"></i>Lacunes d'air</span><span><i class="dot" style="background:#55c7ff;color:#55c7ff"></i>Xylème</span><span><i class="dot" style="background:#ffbd75;color:#ffbd75"></i>Phloème</span></div></div>
+   </div>
+   <div class="info"><div class="science"><h3>Ce que montre la scène</h3><p>Les cellules du parenchyme palissadique sont riches en chloroplastes et constituent un site majeur de la photosynthèse. Dans le parenchyme lacuneux, les espaces intercellulaires facilitent la diffusion des gaz. Les stomates contrôlent les échanges avec l'atmosphère.</p></div><div class="equation"><small>À repérer</small><strong>Stomate → chambre sous-stomatique → lacunes → cellules chlorophylliennes</strong><span>Le CO₂ diffuse dans les espaces aériens avant d'atteindre les cellules.</span></div></div>
+  </section>
+  <section class="panel" id="panel-chloro" role="tabpanel" aria-labelledby="tab-chloro">
+   <div class="panelhead"><div><div class="eyebrow">Échelle cellulaire · organite</div><h2>Au cœur du chloroplaste</h2><p>Le chloroplaste est représenté en coupe 3D : enveloppe à deux membranes, stroma et thylakoïdes empilés en grana. Les réactions photochimiques se déroulent dans les membranes des thylakoïdes.</p></div><span class="chip">SCÈNE 03 / 03</span></div>
+   <div class="viewport" id="view-chloro">
+    <div class="overlay"><div class="overlaytop"><div class="readout">ORGANITE : <strong>CHLOROPLASTE</strong><br>ZOOM : <strong>ULTRASTRUCTURE</strong><br>PROCESSUS : <strong>ANIMÉS</strong></div><div class="stage-label">Membranes thylakoïdiennes & stroma</div></div><div class="legend"><span><i class="dot" style="background:#ffd16c;color:#ffd16c"></i>Photons</span><span><i class="dot" style="background:#55c7ff;color:#55c7ff"></i>H₂O</span><span><i class="dot" style="background:#ff927f;color:#ff927f"></i>O₂</span><span><i class="dot" style="background:#b69cff;color:#b69cff"></i>CO₂</span><span><i class="dot" style="background:#f4c86b;color:#f4c86b"></i>Carbone organique</span></div></div>
+   </div>
+   <div class="info"><div class="science"><h3>Deux grands ensembles de réactions</h3><p>Dans les membranes des thylakoïdes, l'énergie lumineuse alimente la chaîne photosynthétique ; l'eau est oxydée et du dioxygène est libéré. Dans le stroma, le cycle de Calvin utilise le CO₂ ainsi que l'ATP et le NADPH pour produire des trioses phosphates, précurseurs des glucides.</p></div><div class="equation"><small>Compartiments à distinguer</small><strong>Thylakoïdes : réactions photochimiques<br>Stroma : cycle de Calvin</strong><span>Les sucres ne sont pas directement produits par une seule réaction lumineuse.</span></div></div>
+  </section>
+ </div>
+ <div class="foot"><span>Modèle 3D pédagogique stylisé · schéma non à l'échelle</span><div class="actions"><button class="action active" id="motion">Ⅱ Pause</button><button class="action" id="reset">↺ Réinitialiser la vue</button></div></div>
+</main>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+const scenes={};
+let paused=false;
+const mat=(color,roughness=.42,metalness=.02,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
+function baseScene(el,bg=0x08150f){
+ const scene=new THREE.Scene();scene.background=new THREE.Color(bg);scene.fog=new THREE.FogExp2(bg,.035);
+ const camera=new THREE.PerspectiveCamera(36,el.clientWidth/el.clientHeight,.1,100);camera.position.set(0,2.4,8);
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(el.clientWidth,el.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;el.prepend(renderer.domElement);
+ const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=3;controls.maxDistance=14;controls.autoRotate=true;controls.autoRotateSpeed=.42;
+ scene.add(new THREE.HemisphereLight(0xc9f5d6,0x243b2b,2.0));
+ const key=new THREE.DirectionalLight(0xffefc9,3.2);key.position.set(-4,7,6);scene.add(key);
+ const rim=new THREE.DirectionalLight(0x56c9a1,2.5);rim.position.set(5,2,-5);scene.add(rim);
+ const fill=new THREE.PointLight(0x73cfff,24,16);fill.position.set(-3,1,4);scene.add(fill);
+ const clock=new THREE.Clock();const movers=[];
+ const resize=()=>{const w=el.clientWidth,h=el.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)};
+ new ResizeObserver(resize).observe(el);
+ const api={scene,camera,renderer,controls,clock,movers,update:null};
+ scenes[el.id]=api;return api;
+}
+function sphere(parent,r,color,pos,opts={}){const m=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),mat(color,opts.roughness??.25,opts.metalness??.05,opts.material||{}));m.position.set(...pos);parent.add(m);return m}
+function tube(parent,points,r,color,opacity=1){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(32,points.length*8),r,8,false),new THREE.MeshStandardMaterial({color,roughness:.36,transparent:opacity<1,opacity,emissive:color,emissiveIntensity:.08}));parent.add(mesh);return mesh}
+function leafShape(){
+ const s=new THREE.Shape();s.moveTo(0,0);s.bezierCurveTo(-.8,1.3,-3.9,2.1,-4.1,.2);s.bezierCurveTo(-4.3,-1.35,-1.3,-2.1,0,-.25);s.bezierCurveTo(1.6,-2.05,4.2,-1.3,4.1,.25);s.bezierCurveTo(3.9,2.1,.8,1.3,0,0);
+ return s;
+}
+function createLeaf(api){
+ const {scene,movers}=api;const group=new THREE.Group();scene.add(group);
+ const shape=leafShape();const geo=new THREE.ShapeGeometry(shape,64);geo.computeVertexNormals();
+ const leaf=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({color:0x4b9e50,roughness:.32,metalness:.02,side:THREE.DoubleSide,clearcoat:.65,clearcoatRoughness:.22, sheen:0x7fda76,sheenRoughness:.6}));leaf.rotation.x=-.25;leaf.position.y=.2;group.add(leaf);
+ // subtle thickness
+ const back=new THREE.Mesh(new THREE.ShapeGeometry(shape,64),mat(0x1e663b,.6));back.rotation.x=-.25;back.position.set(0,.17,-.045);group.add(back);
+ // central midrib and branching venation
+ tube(group,[[0,.27,.03],[0,.3,.04],[0,.36,.04],[0,.42,.04]],.055,0xb4d68b);
+ for(let side of [-1,1]){
+  for(let i=0;i<8;i++){const y=-1.42+i*.39;const x=side*(.35+i*.035);const endx=side*(1.15+Math.sin(i*.45)*.38);const endy=y+.42; tube(group,[[x,.255,.06],[side*.48,.27,.05],[endx*.73,.28,.045],[endx,.25,0]],.012,0xa9d28a,.85);}
+ }
+ // leaf surface fine speckle / glints
+ for(let i=0;i<120;i++){const x=(Math.random()-.5)*6.7,y=(Math.random()-.5)*2.7;if(Math.abs(x)<.1)continue;const d=1-Math.abs(x)/4.2;if(Math.abs(y)<d*1.6){const p=sphere(group,.012,0xc5e99b,[x,.285+Math.random()*.006,y]);p.material.emissive.setHex(0x274b16);}}
+ // stem
+ tube(group,[[0,-.2,0],[0,-.8,.02],[0,-1.55,.08],[0,-2.4,.15]],.11,0x729c4f);
+ // rootlets below
+ for(let i=-3;i<=3;i++)tube(group,[[0,-2.15,.12],[i*.12,-2.55,.12],[i*.24,-3.15,.12]],.025,0x947b4e);
+ group.rotation.x=-.12;
+ // particle routes: water up along petiole, CO2 toward leaf, oxygen outward, photons descending
+ const paths=[
+  {pts:[[0,-3,.3],[0,-2,-.1],[0,-1,0],[0,0,.2],[0,.7,.2]],color:0x55c7ff,count:12,speed:.16},
+  {pts:[[5,1.2,.2],[3.8,.9,.4],[2.5,.7,.4],[1.2,.45,.4]],color:0xb69cff,count:10,speed:.12},
+  {pts:[[.4,.35,.5],[1.5,.7,.5],[3,1.1,.4],[4.8,1.7,.3]],color:0xff927f,count:10,speed:.13},
+  {pts:[[-3.4,4,1],[-2.2,2.6,.7],[-1.2,1.2,.5],[-.3,.4,.4]],color:0xffd16c,count:14,speed:.18}
+ ];
+ paths.forEach((p,j)=>{const curve=new THREE.CatmullRomCurve3(p.pts.map(v=>new THREE.Vector3(...v)));for(let i=0;i<p.count;i++){const m=sphere(scene,.045,p.color,[0,0,0],{roughness:.2,material:{emissive:p.color,emissiveIntensity:1.6}});const halo=new THREE.Mesh(new THREE.SphereGeometry(.09,12,8),new THREE.MeshBasicMaterial({color:p.color,transparent:true,opacity:.13}));m.add(halo);movers.push({mesh:m,curve,t:i/p.count,speed:p.speed,phase:j});}});
+ // labels as floating marker pins using tiny spheres (text labels in overlay remain)
+ const sun=sphere(scene,.38,0xffd16c,[-3.6,3.2,-.5],{material:{emissive:0xffb52e,emissiveIntensity:1.4}});sun.material= new THREE.MeshBasicMaterial({color:0xffd16c});
+ const light=new THREE.PointLight(0xffd16c,32,8);light.position.copy(sun.position);scene.add(light);
+ group.scale.setScalar(1.12);group.position.y=.4;
+ api.controls.target.set(0,0,0);api.camera.position.set(0,1.3,8.5);
+ api.update=(dt,t)=>{group.rotation.z=Math.sin(t*.38)*.035;group.rotation.y=Math.sin(t*.23)*.045;};
+}
+function createCut(api){
+ const {scene,movers}=api;const root=new THREE.Group();scene.add(root);
+ // tissue slab layers, oblong rounded discs
+ function slab(y,h,color,scaleX=4.1,scaleZ=1.3){const mesh=new THREE.Mesh(new THREE.BoxGeometry(scaleX,h,scaleZ,32,2,16),mat(color,.62,0,{side:THREE.DoubleSide}));mesh.position.y=y;root.add(mesh);return mesh}
+ slab(1.22,.18,0x6d9d64);slab(-1.28,.16,0x58885b);
+ // palisade cells, elongated upright
+ for(let row=0;row<2;row++)for(let i=0;i<13;i++){const x=-3.65+i*.61+(row%2)*.22;const cell=new THREE.Mesh(new THREE.CapsuleGeometry(.19,.62,8,16),mat(row?0x74b96c:0x91cf78,.36));cell.position.set(x,.48-row*.1,(row-.5)*.45);root.add(cell);
+  for(let k=0;k<5;k++){const chl=sphere(cell,.065,0x176e43,[(Math.random()-.5)*.22,(Math.random()-.5)*.6,(Math.random()-.5)*.18]);chl.material.emissive.setHex(0x0b301c);}
+ }
+ // spongy mesophyll rounded irregular cells
+ for(let i=0;i<19;i++){const x=-3.7+(i%7)*1.12+(Math.random()-.5)*.25;const z=(Math.floor(i/7)-1)*.52;const y=-.63+(Math.random()-.5)*.25;const r=.25+Math.random()*.12;sphere(root,r, i%3===0?0x6ea96b:0x83bb73,[x,y,z]);for(let k=0;k<3;k++)sphere(root,.055,0x1c7547,[x+(Math.random()-.5)*.3,y+(Math.random()-.5)*.3,z+.1]);}
+ // air spaces as luminous transparent void bubbles
+ for(let i=0;i<11;i++){const x=-3.2+(i%6)*1.15;const y=-.58-(Math.floor(i/6))*.3;const z=.2;sphere(root,.17,0x9bd9df,[x,y,z],{material:{transparent:true,opacity:.2,emissive:0x174c55,emissiveIntensity:.5}})}
+ // vascular bundle in lower midrib: xylem blue, phloem orange
+ const bundle=new THREE.Group();root.add(bundle);bundle.position.set(.1,-1.04,.25);
+ const xyl=new THREE.Mesh(new THREE.CylinderGeometry(.23,.23,.7,32),mat(0x3da9d6,.25,0,{emissive:0x123e68,emissiveIntensity:.4}));xyl.rotation.z=Math.PI/2;bundle.add(xyl);
+ const phl=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.68,32),mat(0xd98b52,.4));phl.rotation.z=Math.PI/2;phl.position.y=-.25;bundle.add(phl);
+ // stomatal guard cells on lower epidermis near front
+ for(let i=0;i<2;i++){const g=sphere(root,.22,0x4b9e6a,[-2.3+i*.42,-1.38,.8]);g.scale.set(.65,1.2,.7);g.rotation.z=(i?-.35:.35)}
+ // animated gas particles drift through air spaces
+ const co2path=new THREE.CatmullRomCurve3([new THREE.Vector3(4,1.6,1.6),new THREE.Vector3(2.8,.2,1.2),new THREE.Vector3(1,.1,.7),new THREE.Vector3(-1,.35,.4)]);
+ const o2path=new THREE.CatmullRomCurve3([new THREE.Vector3(-1,.25,.5),new THREE.Vector3(1,1,1),new THREE.Vector3(3,2,1.4),new THREE.Vector3(4.5,2.6,1.7)]);
+ [[co2path,0xb69cff,12,.14],[o2path,0xff927f,12,.12]].forEach(([curve,color,count,speed])=>{for(let i=0;i<count;i++){const m=sphere(scene,.055,color,[0,0,0],{material:{emissive:color,emissiveIntensity:1}});movers.push({mesh:m,curve,t:i/count,speed});}});
+ // water through xylem upward and sugar down phloem
+ for(let i=0;i<9;i++){const w=sphere(scene,.06,0x55c7ff,[.1,-1.2,.3],{material:{emissive:0x1675bb,emissiveIntensity:1}});movers.push({mesh:w,vertical:true,base:[.1,-1.35,.35],range:2.5,t:i/9,speed:.3});}
+ // callout rings
+ root.scale.set(1,1,1);api.controls.target.set(0,0,0);api.camera.position.set(0,1.4,8.8);
+ api.update=(dt,t)=>{root.rotation.y=Math.sin(t*.2)*.08;};
+}
+function createChloro(api){
+ const {scene,movers}=api;const organ=new THREE.Group();scene.add(organ);
+ // chloroplast capsule body (ellipsoid) shell with front window
+ const body=new THREE.Mesh(new THREE.SphereGeometry(2.2,64,48),new THREE.MeshPhysicalMaterial({color:0x3c9c65,roughness:.28,metalness:.05,transparent:true,opacity:.22,side:THREE.DoubleSide,clearcoat:.8}));body.scale.set(1.65,.83,.72);organ.add(body);
+ const inner=new THREE.Mesh(new THREE.SphereGeometry(2.08,64,48),new THREE.MeshPhysicalMaterial({color:0x78c98b,roughness:.4,transparent:true,opacity:.12,side:THREE.DoubleSide}));inner.scale.set(1.65,.83,.72);organ.add(inner);
+ // double envelope rims
+ for(let z of [-.35,.35]){const ring=new THREE.Mesh(new THREE.TorusGeometry(2.05,.045,12,100),mat(0x9ce1a1,.3));ring.scale.set(1.65,.83,1);ring.position.z=z;organ.add(ring)}
+ // stroma particles as tiny protein-like granules
+ for(let i=0;i<150;i++){const x=(Math.random()-.5)*5.5,y=(Math.random()-.5)*2.2,z=(Math.random()-.5)*.75;if((x/3.5)**2+(y/1.7)**2<.82)sphere(organ,.018+Math.random()*.018,0xc1e8a4,[x,y,z]);}
+ // thylakoid stacks - flattened discs, stacked pancakes and connecting lamellae
+ const discMat=mat(0x2c8e70,.32,.04,{emissive:0x0a3426,emissiveIntensity:.4});
+ for(let gx=-1;gx<=1;gx++)for(let gy=-1;gy<=1;gy++){const x=gx*1.05,y=gy*.52;const stack=new THREE.Group();stack.position.set(x,y,.05);organ.add(stack);
+  for(let k=0;k<6;k++){const d=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.085,40),discMat);d.rotation.x=Math.PI/2;d.position.z=(k-2.5)*.105;stack.add(d);
+   const edge=new THREE.Mesh(new THREE.TorusGeometry(.35,.025,8,40),mat(0x9be0a2,.28));edge.position.z=d.position.z+.045;stack.add(edge);}
+ }
+ // stroma lamellae connecting stacks
+ tube(organ,[[-1.9,-.35,.08],[-1.3,-.15,.08],[-.7,.05,.08],[0,.22,.08],[.8,.1,.08],[1.5,-.1,.08],[1.95,-.35,.08]],.055,0x9adba1);
+ tube(organ,[[-1.7,.45,-.08],[-1.1,.35,-.08],[-.45,.42,-.08],[.3,.4,-.08],[1.2,.45,-.08],[1.8,.35,-.08]],.04,0x9adba1);
+ // reaction zones glowing on thylakoid surfaces
+ for(let i=0;i<12;i++){const p=sphere(organ,.045,0xffd16c,[(Math.random()-.5)*3.2,(Math.random()-.5)*1.2,.48],{material:{emissive:0xffb52e,emissiveIntensity:2}});p.userData.phase=Math.random()*6;}
+ // streams entering / leaving
+ const routes=[
+  {pts:[[-4,2,1],[-2.5,1.2,.8],[-1.2,.6,.55],[0,.2,.4]],c:0xffd16c,n:13,s:.18},
+  {pts:[[4,-1.5,1],[2.7,-.9,.8],[1.5,-.5,.6],[.6,-.2,.5]],c:0xb69cff,n:12,s:.13},
+  {pts:[[-.2,.1,.6],[1.1,.8,.8],[2.6,1.35,1],[4,2,1.2]],c:0xff927f,n:12,s:.15},
+  {pts:[[0,-2.8,1],[0,-1.7,.8],[-.1,-.8,.6],[-.3,-.1,.45]],c:0x55c7ff,n:12,s:.15},
+  {pts:[[.5,-.2,.4],[1.4,-1,.6],[2.5,-1.7,.8],[4,-2.2,1]],c:0xf4c86b,n:10,s:.11}
+ ];
+ routes.forEach(r=>{const curve=new THREE.CatmullRomCurve3(r.pts.map(v=>new THREE.Vector3(...v)));for(let i=0;i<r.n;i++){const m=sphere(scene,.052,r.c,[0,0,0],{material:{emissive:r.c,emissiveIntensity:1.6}});movers.push({mesh:m,curve,t:i/r.n,speed:r.s});}});
+ // labels are DOM overlay to avoid blurry 3d text
+ organ.rotation.x=.18;api.controls.target.set(0,0,0);api.camera.position.set(0,1.5,8.4);
+ api.update=(dt,t)=>{organ.rotation.y=Math.sin(t*.22)*.12;organ.rotation.x=.18+Math.sin(t*.3)*.035;};
+}
+function animate(){
+ requestAnimationFrame(animate);
+ for(const api of Object.values(scenes)){
+  const dt=Math.min(api.clock.getDelta(),.05),t=api.clock.elapsedTime;
+  if(!paused){api.controls.update();if(api.update)api.update(dt,t);for(const m of api.movers){m.t=(m.t+dt*m.speed)%1;if(m.curve)m.mesh.position.copy(m.curve.getPoint(m.t));else if(m.vertical){m.mesh.position.set(m.base[0]+Math.sin(m.t*6)*.04,m.base[1]+m.t*m.range,m.base[2]);}}}
+  api.renderer.render(api.scene,api.camera);
+ }
+}
+const configs=[['view-leaf',createLeaf],['view-cut',createCut],['view-chloro',createChloro]];
+for(const [id,build] of configs){const el=document.getElementById(id);const api=baseScene(el);build(api)}
+animate();
+const tabs=[...document.querySelectorAll('[role=tab]')],panels=[...document.querySelectorAll('[role=tabpanel]')];
+tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>{tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));panels[j].classList.toggle('active',i===j)});Object.values(scenes).forEach(s=>s.renderer.setSize(s.renderer.domElement.parentElement.clientWidth,s.renderer.domElement.parentElement.clientHeight));});});
+document.getElementById('motion').addEventListener('click',e=>{paused=!paused;e.currentTarget.textContent=paused?'▶ Lecture':'Ⅱ Pause';e.currentTarget.classList.toggle('active',!paused)});
+document.getElementById('reset').addEventListener('click',()=>{for(const api of Object.values(scenes)){api.controls.reset();api.controls.target.set(0,0,0);api.camera.position.set(0,1.5,8.5)}});
+</script>
+</body></html>
