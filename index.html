@@ -255,8 +255,8 @@ function makeChloroplast(w){
  const cycleCurve=new THREE.CatmullRomCurve3(cyclePts.map(p=>new THREE.Vector3(...p)));mesh(stepSugar,new THREE.TubeGeometry(cycleCurve,100,.025,8,false),new THREE.MeshBasicMaterial({color:0xb78bdb}));
  const calvinTag=makeTextSprite('CYCLE DE CALVIN','#d9c0f6');calvinTag.position.set(.05,.7,1.22);calvinTag.scale.set(1.35,.3,1);stepSugar.add(calvinTag);
  animate(stepSugar,'CO₂',0xc7a4ee,[[2.85,.75,1.22],[2.2,.55,1.22],[1.2,.25,1.22]],0,.12);
- animate(stepSugar,'ATP',0xf3c66e,[[-2.8,.72,1.22],[-1.9,.62,1.22],[-.95,.2,1.22]],.3,.1);
- animate(stepSugar,'NADPH',0xa8d58a,[[-2.8,-.72,1.22],[-1.9,-.5,1.22],[-.95,-.15,1.22]],.65,.1);
+ animate(stepSugar,'ATP',0xf3c66e,[[2.75,.94,1.22],[1.75,.58,1.22],[.85,.18,1.22]],.3,.1);
+ animate(stepSugar,'NADPH',0xa8d58a,[[2.85,.65,1.22],[1.75,.25,1.22],[.72,-.12,1.22]],.65,.1);
  animate(stepSugar,'G3P',0xd6b8f4,[[.25,-.1,1.25],[.85,-.55,1.25],[1.75,-.85,1.25]],.1,.12);
  animate(stepSugar,'ADP',0xf3c66e,[[-.95,.2,1.22],[-1.85,.5,1.22],[-2.65,.78,1.22]],.5,.1);
  animate(stepSugar,'NADP⁺',0xc7a4ee,[[-.95,-.15,1.22],[-1.9,-.42,1.22],[-2.75,-.7,1.22]],.75,.1);
